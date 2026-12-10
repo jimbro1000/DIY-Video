@@ -1887,7 +1887,7 @@
 	)
 	(text "OPTION B (timing-review.md §8): this U21-U24 chain is RETIRED. U24 Za no longer drives LoadPixelData;\\nthe byte strobe now comes from the BitmapPixelCounter board (U151/U153/U128). J17-4 still carries LoadPixelData\\nas a pass-through. Board can be depopulated or removed in a later revision (U21/U23 ~PE are still tied to GND)."
 		(exclude_from_sim no)
-		(at 40 140 0)
+		(at -17.526 205.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)

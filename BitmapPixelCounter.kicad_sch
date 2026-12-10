@@ -4245,7 +4245,7 @@
 	)
 	(text "BPP - bits per pixel\n\n0 = 1 BPP / 8 pixels per byte\n1 = 2 BPP / 4 pixels per byte\n2 = 4 BPP / 2 pixels per byte\n3 = 8 BPP / 1 pixel per byte *\n\n* not used\n\nCPP - clocks per pixel\n\n0 = 2 ticks per pixel (HRES = 320)\n1 = 4 ticks per pixel (HRES = 160)\n2 = 8 ticks per pixel (HRES = 80) *\n3 = 16 ticks per pixel (HRES = 40) *\n\n* not used"
 		(exclude_from_sim no)
-		(at 32.004 111.252 0)
+		(at 158.242 17.526 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4254,22 +4254,31 @@
 		)
 		(uuid "9910c186-abbb-412a-abfe-ef02a16b344a")
 	)
-	(text "OPTION B (timing-review.md §8): strobe generator, everything on 14M.\\nU26 /2../16 prescaler -> U27 selects PIXEN (=PixelClock, 1 clock wide) by CPP.\\nU28 shadow pixel index (CET=PIXEN), U29 selects LastPix by BPP.\\nLDS = PIXEN·LastPix; Prime = first window clock (U152); LOADEN = LDS+Prime (address advance).\\nLoadPixelData (now ACTIVE-LOW, 74LS377 ~E) = NOT(LDS + ~HCountEnable).\\nOPEN: LOADEN and LoadPixelData need connector pins on this board (J46 has none spare).\\nU151 gates 3/4 and U152 unit 2 unused: tie inputs when laying out."
+	(text_box "OPTION B (timing-review.md §8): strobe generator, everything on 14M.\n\nU26 /2../16 prescaler -> U27 selects PIXEN (=PixelClock, 1 clock wide) by CPP.\nU28 shadow pixel index (CET=PIXEN), U29 selects LastPix by BPP.\nLDS = PIXEN·LastPix; Prime = first window clock (U152); LOADEN = LDS+Prime (address advance).\nLoadPixelData (now ACTIVE-LOW, 74LS377 ~E) = NOT(LDS + ~HCountEnable).\nOPEN: LOADEN and LoadPixelData need connector pins on this board (J46 has none spare).\nU151 gates 3/4 and U152 unit 2 unused: tie inputs when laying out."
 		(exclude_from_sim no)
-		(at 120 188 0)
+		(at 78.74 16.51 0)
+		(size 66.04 32.5731)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
 		(effects
 			(font
 				(size 1.27 1.27)
 				(color 200 0 0 1)
 			)
-			(justify left bottom)
+			(justify left top)
 		)
-		(uuid "bf8402ce-5379-4290-b7d8-0f4c31966d67")
+		(uuid "136257b6-c789-41b3-bb54-4f95015d5310")
 	)
 	(text_box "The BitmapPixelCounter module is effectively a copy of BitmapDataCounter but uses a different enable signal, starting at the first visible pixel of the viewport rather than before that point\n\nPotentially the two modules could be combined using an inverse of the \"load\" signal to trigger the pixel count but is likely to create a more complex solution than just repeating the four ICs here"
 		(exclude_from_sim no)
-		(at 21.59 153.67 0)
-		(size 66.04 36.83)
+		(at 196.85 15.24 0)
+		(size 66.04 20.32)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -4458,7 +4467,7 @@
 		(uuid "f8521c54-102d-49f5-ae33-00ede16e0bfc")
 	)
 	(bus_entry
-		(at 80.01 24.13)
+		(at 35.56 66.04)
 		(size 2.54 2.54)
 		(stroke
 			(width 0)
@@ -4467,7 +4476,7 @@
 		(uuid "55e3ec79-9889-4a69-9990-eaca67e4eca9")
 	)
 	(bus_entry
-		(at 77.47 29.21)
+		(at 33.02 71.12)
 		(size 2.54 2.54)
 		(stroke
 			(width 0)
@@ -4476,7 +4485,7 @@
 		(uuid "8e0cde48-50e5-4a35-9bd2-bf06c3fd8b92")
 	)
 	(bus_entry
-		(at 80.01 26.67)
+		(at 35.56 68.58)
 		(size 2.54 2.54)
 		(stroke
 			(width 0)
@@ -4485,7 +4494,7 @@
 		(uuid "99d8def3-997d-494c-9d0a-9e878e9ad24a")
 	)
 	(bus_entry
-		(at 77.47 31.75)
+		(at 33.02 73.66)
 		(size 2.54 2.54)
 		(stroke
 			(width 0)
@@ -4495,7 +4504,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 34.29) (xy 88.9 34.29)
+			(xy 35.56 76.2) (xy 44.45 76.2)
 		)
 		(stroke
 			(width 0)
@@ -4775,7 +4784,7 @@
 	)
 	(bus
 		(pts
-			(xy 80.01 24.13) (xy 80.01 26.67)
+			(xy 35.56 66.04) (xy 35.56 68.58)
 		)
 		(stroke
 			(width 0)
@@ -4795,7 +4804,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 26.67) (xy 88.9 26.67)
+			(xy 38.1 68.58) (xy 44.45 68.58)
 		)
 		(stroke
 			(width 0)
@@ -4835,7 +4844,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 29.21) (xy 88.9 29.21)
+			(xy 38.1 71.12) (xy 44.45 71.12)
 		)
 		(stroke
 			(width 0)
@@ -4855,7 +4864,7 @@
 	)
 	(bus
 		(pts
-			(xy 80.01 21.59) (xy 80.01 24.13)
+			(xy 35.56 63.5) (xy 35.56 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5005,7 +5014,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 31.75) (xy 88.9 31.75)
+			(xy 35.56 73.66) (xy 44.45 73.66)
 		)
 		(stroke
 			(width 0)
@@ -5065,7 +5074,7 @@
 	)
 	(bus
 		(pts
-			(xy 77.47 26.67) (xy 77.47 29.21)
+			(xy 33.02 68.58) (xy 33.02 71.12)
 		)
 		(stroke
 			(width 0)
@@ -5155,7 +5164,7 @@
 	)
 	(bus
 		(pts
-			(xy 77.47 29.21) (xy 77.47 31.75)
+			(xy 33.02 71.12) (xy 33.02 73.66)
 		)
 		(stroke
 			(width 0)
@@ -5354,7 +5363,7 @@
 		(uuid "1de1dd72-9c02-4372-84b7-c31b25d0c03a")
 	)
 	(label "CPP0"
-		(at 88.9 31.75 180)
+		(at 44.45 73.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5444,7 +5453,7 @@
 		(uuid "47f43ea7-27ff-427b-bdd3-ef04f357f278")
 	)
 	(label "BPP1"
-		(at 88.9 29.21 180)
+		(at 44.45 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5504,7 +5513,7 @@
 		(uuid "5d432279-7ad5-4da7-9a0d-e63edaaf0733")
 	)
 	(label "CPP1"
-		(at 88.9 34.29 180)
+		(at 44.45 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5574,7 +5583,7 @@
 		(uuid "8ee1e384-5b8f-45ce-ae21-912b42c12c9f")
 	)
 	(label "BPP0"
-		(at 88.9 26.67 180)
+		(at 44.45 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6091,7 +6100,7 @@
 	)
 	(hierarchical_label "CPP[0..1]"
 		(shape input)
-		(at 77.47 26.67 180)
+		(at 33.02 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6102,7 +6111,7 @@
 	)
 	(hierarchical_label "BPP[0..1]"
 		(shape input)
-		(at 80.01 21.59 180)
+		(at 35.56 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9351,7 +9360,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 93.98 29.21 0)
+		(at 49.53 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9362,7 +9371,7 @@
 		(fields_autoplaced yes)
 		(uuid "88b340a6-b00c-43a7-84fb-d8c0db724cb6")
 		(property "Reference" "J47"
-			(at 96.52 29.2099 0)
+			(at 52.07 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9373,7 +9382,7 @@
 			)
 		)
 		(property "Value" "OpMode"
-			(at 96.52 31.7499 0)
+			(at 52.07 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9384,7 +9393,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
-			(at 93.98 29.21 0)
+			(at 49.53 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9395,7 +9404,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 29.21 0)
+			(at 49.53 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9406,7 +9415,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 93.98 29.21 0)
+			(at 49.53 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10834,7 +10843,7 @@
 		(dnp no)
 		(uuid "d2091a6c-666b-4cd2-8534-292e3ca2b9d2")
 		(property "Reference" "U152"
-			(at 12.7 171.45 0)
+			(at 20.066 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10844,7 +10853,7 @@
 			)
 		)
 		(property "Value" "74LS74"
-			(at 12.7 189.23 0)
+			(at 20.32 181.356 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

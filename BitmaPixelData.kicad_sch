@@ -3944,18 +3944,6 @@
 		)
 		(uuid "070229df-2455-47da-8c33-5d8f1d0cc9ff")
 	)
-	(text "OPTION B (timing-review.md §8): U30 is now a 74LS377 on 14M, ~E = LoadPixelData (ACTIVE-LOW strobe).\\nU31 on 14M, CET = PixelClock (PIXEN), sync clear via ~{MR} outside window; Q0..Q2 (PT1..PT3) are the pixel index.\\n151 selects: 1bpp S2..S0 = PT3..PT1, 2bpp S1..S0 = PT2..PT1, 4bpp S0 = PT1.\\n14M now arrives on spare J52-4 (backplane must carry it)."
-		(exclude_from_sim no)
-		(at 20 195 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 200 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "7690af76-347e-4cdb-8761-14e1a170ac9d")
-	)
 	(text "BPP = 0\n\nPixelData = 000.Dn\n\nBPP = 1\n\nPixelData = 00.DDn\n\nBPP = 2\n\nPixelData = DDDDn\n\nBPP = 3 *\n\nPixelData = DDDDDDDD\n\n* Not Used"
 		(exclude_from_sim no)
 		(at 14.478 14.986 0)
@@ -3987,6 +3975,27 @@
 			(justify left top)
 		)
 		(uuid "5ec7c165-765a-4431-8b60-f78fd67c3201")
+	)
+	(text_box "OPTION B (timing-review.md §8): U30 is now a 74LS377 on 14M, ~E = LoadPixelData (ACTIVE-LOW strobe).\\nU31 on 14M, CET = PixelClock (PIXEN), sync clear via ~{MR} outside window; Q0..Q2 (PT1..PT3) are the pixel index.\\n151 selects: 1bpp S2..S0 = PT3..PT1, 2bpp S1..S0 = PT2..PT1, 4bpp S0 = PT1.\\n14M now arrives on spare J52-4 (backplane must carry it)."
+		(exclude_from_sim no)
+		(at 299.72 161.29 0)
+		(size 29.21 33.02)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 200 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "aca5a0e8-ec50-4feb-95da-08b417acbde4")
 	)
 	(text_box "The BitmapPixelData module is technically 3 modules in one. Each is responsible for defining the palette index from the current bitmap data\n\nTraditionally the bitmap data would be held in a shift register, rotated out with each pixel transition.\n\nDue to the variable bitmap data length the system uses a multiplexing mechanism to switch between bit positions with an effective data length of 1, 2 or 4 bits. This saves on triggering a variable number of clock pulses to shift sufficient data out of the register holding the bitmap data\n\nThe final element in this is pulling the unused bits of the palette index to 0 so that the lowest 2 or 4 indexes are used. This could be substituted with a control register held value that changes which consecutive sequence is utilised. It still limits the effective palette to a fixed selection but does offer some additional control. This would be more effective if the palette is programmable but in that event the need to use anything more than the lowest palette options is largely negated"
 		(exclude_from_sim no)
