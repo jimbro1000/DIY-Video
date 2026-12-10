@@ -1,0 +1,371 @@
+# DIY-Video — Pixel counter and pixel data load timing review
+
+*Status: findings for review only. No schematic or PCB file has been changed.*
+
+## 1. Scope and method
+
+- **Source.** The saved schematic files in the working tree on branch `ai` (uncommitted edits included), read through the Konnect MCP server v0.25.0 (`get_sheet_hierarchy`, `list_schematic_components`, `list_schematic_labels`, `get_component_nets`, `get_net_components`). Net connectivity comes from KiCad's own netlist export of the root `DIY-Video.kicad_sch`, so cross-sheet links through global labels, hierarchical pins and buses are already resolved.
+- **Sheets traced:** BitmapPixelCounter, BitmapDataCounter, BitmaPixelData, AddressReguster (BitmapAddressRegister), bitmapMemory, viewport, FrameTiming and xycounter.
+- **Part behaviour.** Standard TI 74LS datasheet behaviour is assumed. On the 74LS163, `~MR` (pin 1) is a **synchronous** clear and `~PE` (pin 9) is a **synchronous, active-low** parallel load that overrides counting. Load beats count, and clear beats load.
+- **Clock.** `14M` is taken as 14.318 MHz, a period of about 69.8 ns. The delay figures below are approximate LS worst-case values, used for budgeting only.
+- **PCB.** The PCB was ignored, as instructed.
+
+## 2. Summary
+
+| # | Fault | Where | Severity | Cause of the HDL deadlock? |
+|---|-------|-------|----------|-------------------|
+| F1 | `~PE` tied to GND, so the counters reload 0000 on every clock | U21, U23, U26, U28 (and U1–U6, U102) | Critical | Yes: no clock edges come out of either divider |
+| F2 | Synchronous clear on a counter whose clock is gated off (tri-stated) while the clear is asserted | U23 (`PT0` from U22), U28 (`PT0` from U27) | Critical | **Yes, the most likely cause**: U23 and U28 never leave the X / undefined state |
+| F3 | The bitmap address counter clock `~{HLoad}` has no driver | U78–U81 CP | Critical | Yes: the RAM address never advances or reloads |
+| F4 | `~{BitmapRead}` has no driver, and `~{HFetchEnable}` is generated but used nowhere | U71 `~OE` (via U137), U74/U75 `OE`, U70 `CE` | Critical | Yes: the display never enables the RAM onto `BD` |
+| F5 | Same synchronous-control-on-a-gated-clock pattern on the shift counter and the address counter | U31 `~PE`, U78–U81 `~PE` (Reload) and `~MR` (`~{RRMR}`, `~{VSync}`) | High | Contributes: the start-of-line and start-of-frame state is never set |
+| F6 | `PixelClock` and `LoadPixelData` come from identical divider chains with identical selects, so they run at the same rate | U26–U29 vs U21–U24 | High | No. Wrong pixels once it runs |
+| F7 | A transparent latch (74LS373) passes RAM data while it changes | U30 | High | No. Late or corrupt data |
+| F8 | The fixed 2-clock lead of fetch over load over count is shorter than a byte period, so each byte is captured at the end of its own slot | viewport U18/U114 windows vs BitmapDataCounter | High | No. This is the "late loading" |
+| F9 | The RAM round-trip exceeds the byte period in the fastest modes | U78 → U74/75 → U71 → U77 → U139 → U30 | Medium | No |
+| F10 | Window enables come through asynchronous SR latches fed by partial-decode NAND gates: hazard glitches, and more than one clock of latency | viewport U12, U13, U20, U112, U113, U18, U114, U115 | Medium | No. Hardware-only jitter |
+| F11 | The 74LS151 select S0 is driven by `PixelClock` itself | U33–U39 S0 | Medium | No. Pixel order and glitches |
+
+**Note on the HDL result.** F1 also applies to the X/Y position counters (U1–U6, `~PE` = GND). On real 74LS163s the raster counters would never count either. If the HDL run showed X/Y counting normally, the HDL 74LS163 model treats `~PE` as active-high, or the simulated netlist is not this schematic. Please check this before trusting other simulation results. F2–F4 deadlock the data path whatever the `~PE` model does.
+
+## 3. Signal chain as drawn
+
+```
+14M ─┬─ U1..U6 (X/Y, xycounter) ── X[0..11] ── viewport decodes (U12,U13,U20,U112,U113 74LS30/20)
+     │                                              │ SR latches U18 / U114 (74LS00)
+     │                                              ▼ OR with ~VCountEnable (U115 74LS32)
+     │                  ~{HFetchEnable} (X≈36..356) → connectors only (J7/J93)        ← F4
+     │                  ~{HLoadEnable}  (X≈38..358) → U118 inv → LoadEnable
+     │                  ~{HCountEnable} (X≈40..360) → U128 inv → CountEnable
+     │
+     ├─ U21 74LS163 (CP=14M, ~MR=CET=LoadEnable, ~PE=GND ← F1)
+     │     2T/4T/8T/16T → U22 74LS253 (sel=CPP, OE=~HLoadEnable ← F2) → PT0
+     │        PT0 → U23 74LS163 CP (~MR=LoadEnable sync clear ← F2, ~PE=GND ← F1)
+     │              PT1..PT3 → U24 74LS253 (sel=BPP) → LoadPixelData → U30 74LS373 LE ← F7
+     │
+     └─ U26 74LS163 (CP=14M, ~MR=CET=CountEnable, ~PE=GND)        ← identical topology (F6)
+           → U27 (sel=CPP, OE=~HCountEnable) → PT0 → U28 → U29 (sel=BPP) → PixelClock
+              PixelClock → U31 74LS163 CP (~PE = HCountEnable via U136, D=1111) ← F5
+                         → U33..U39 74LS151 S0 (S1=U31 Q0, S2=U31 Q1)            ← F11
+
+~{HLoad} (no driver, F3) → U78..U81 74LS163 CP → IBA[0..14] → U74/U75 74LS244 (OE=~{BitmapRead}, no driver, F4)
+   → BA → U71 CY62256-70 (~CS=GND, ~OE=~{ReadEnable}=~{ExtRead}·~{BitmapRead})
+   → D → U77 74LS244 → BD → U139 74LS157 (AlphaGenerator) → BMD → U30 D inputs
+```
+
+The window positions come from the decode inputs. All decodes are active-low, and the first match is shown:
+
+| Window | Set (start) | Reset (end) | Latch | Output (via U115) |
+|---|---|---|---|---|
+| Fetch | U113: X2·X5·¬X7·¬X8·¬X9 → **X=36** | U13b: X2·X5·X6·X8 → **X=356** | U114 | `~{HFetchEnable}` |
+| Load | U20: X1·X2·X5·¬X7·¬X8·¬X9 → **X=38** | U112: X1·X2·X5·X6·X8 → **X=358** | U18 (gates 8/11) | `~{HLoadEnable}` |
+| Count | U12 (`HStart`): X3·X5·¬X7·¬X8·¬X9 → **X=40** | U13a (`HEnd`): X3·X5·X6·X8 → **X=360** | U18 (gates 3/6) | `~{HCountEnable}` |
+
+So the intended pipeline is: fetch, then load 2 clocks later, then display 2 more clocks later, each window lasting 320 clocks of `14M`.
+
+## 4. Findings
+
+### F1 — `~PE` grounded on every free-running 74LS163 (Critical)
+
+**Path**
+- BitmapDataCounter: **U21** pin 9 and **U23** pin 9 are on `GND`.
+- BitmapPixelCounter: **U26** pin 9 and **U28** pin 9 are on `GND`.
+- The same applies to xycounter **U1–U6** and BitmapAddressRegister **U102**.
+- The D0–D3 inputs of all of these are also on `GND`.
+
+**Why it locks up.** With `~PE` low, a 74LS163 loads D on every rising CP edge instead of counting (CEP and CET are ignored). U21 and U26 therefore sit at 0000. Their outputs `2T/4T/8T/16T` never toggle, so `PT0` (U22 Za, U27 Za) is constant. U23 and U28 get no clock, and `LoadPixelData` and `PixelClock` are static. Nothing downstream moves.
+
+```
+14M      _|‾|_|‾|_|‾|_|‾|_
+U21 Q    0000 0000 0000 0000      (loads D=0000 each edge, ~PE=0)
+PT0      ______________________   (never toggles)
+LoadPixelData ________________    (stuck)
+```
+
+**Proposed change.** Re-tie pin 9 (`~PE`) of U21, U23, U26 and U28 to `+5V`. Also check U1–U6 and U102, which are not part of this path but have the same strap. If a load really was intended there, it needs a real control signal, not GND.
+
+### F2 — Synchronous clear on a gated, tri-stated clock (U23, U28) (Critical; most likely cause of the simulation deadlock)
+
+**Path (BitmapDataCounter)**
+- **U22** 74LS253: `OEa` (pin 1) is on `~{HLoadEnable}`, and `Za` (pin 7) drives `PT0`.
+- `PT0` goes to **U23** `CP` (pin 2).
+- U23 `~MR` (pin 1) is on `LoadEnable`, which is **U118** pin 2, the inverse of `~{HLoadEnable}`.
+
+**Path (BitmapPixelCounter).** The mirror image: **U27** `OEa` is on `~{HCountEnable}`, `PT0` goes to **U28** `CP`, and U28 `~MR` is on `CountEnable` (U128 pin 2).
+
+**Why it locks up.** The 74LS163 clear needs a clock edge while `~MR` is low. `~MR` is low exactly when `~{HLoadEnable}` is high. At those same times U22's output is disabled, so `PT0` floats: it is `Z` in HDL, and reads high in LS hardware. U23 never sees an edge while the clear is requested, so it is never cleared.
+
+- **In simulation**, U23 and U28 start as X, and X+1 is still X. `LoadPixelData` and `PixelClock` stay X for ever. This is the deadlock.
+- **In hardware**, U23 and U28 power up at random and keep whatever count they stopped at on the previous line. The phase of `LoadPixelData` relative to the display window then varies from line to line.
+
+```
+                 blank (window closed)            | window opens (X≈38)
+~HLoadEnable     ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾|____________
+LoadEnable(~MR)  ________________________________|‾‾‾‾‾‾‾‾‾‾‾‾   clear requested on the left...
+PT0 (U22 Za)     ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ|_|‾|_|‾|_|‾      ...but no CP edge while ~MR=0
+U23 Q            X / stale ------------------------> X / stale+1 ...
+```
+
+**Proposed change**
+1. Tie **U22** pin 1 (`OEa`) and **U27** pin 1 to `GND`, as U24 and U29 already are. U21 and U26 are already held at 0 by their own `~MR`, so `PT0` is then a clean low during blanking instead of a floating line.
+2. Replace **U23** and **U28** with **74LS161**. The pinout is identical, but `~MR` is *asynchronous*, so the clear works without a clock edge. Keep `~MR` on `LoadEnable` and `CountEnable`.
+
+The stronger alternative is to put everything on one clock (see §6, option B).
+
+### F3 — `~{HLoad}` has no driver (Critical)
+
+**Path.** The global label `~{HLoad}` connects only to **U78, U79, U80, U81** `CP` (pin 2) on AddressReguster, and to connector pins **J62**-1 and **J73**-1 (RegisterIO). No IC output drives it anywhere in the design.
+
+**Why it locks up.** The bitmap address counter `IBA[0..14]` never clocks. It never loads the row start (`RA[..]` through `Reload`), never increments, and never clears (`~{VSync}` / `~{RRMR}` on `~MR`). In simulation the address stays undefined, so the RAM output, `BD` and `BMD` are undefined too.
+
+**Proposed change.** Drive `~{HLoad}` from the byte-load event, so the address moves to the next byte right after the current one is captured.
+- **Minimal fix:** `~{HLoad}` = NOT `LoadPixelData`, using a spare gate of **U118** (pins 3/4 are free). The 74LS163 then increments on the falling edge of `LoadPixelData`, which is when U30 closes.
+- **Better:** see F5 and §6 option B. The address counter clock should be continuous `14M`, with the byte strobe on CEP, so that the reload and clear also work during blanking.
+
+### F4 — `~{BitmapRead}` has no driver; `~{HFetchEnable}` is unused (Critical)
+
+**Path.** `~{BitmapRead}` connects to **U74**/**U75** 74LS244 `OEa`/`OEb` (address buffers `IBA` → `BA`), **U70** 74LS245 `CE`, **U137** pin 5 (74LS08: `~{ReadEnable}` = `~{ExtRead}` · `~{BitmapRead}`, which drives **U71** CY62256 `~OE`), **U83** pin 12 (controlRegisters) and connector **J59**-3. All of these are inputs; none of them drives it.
+
+Meanwhile `~{HFetchEnable}` (U115 pin 8, the X≈36..356 window) goes only to connectors **J7**-4 and **J93**-4.
+
+**Why it locks up.** During display, nothing puts `IBA` onto the RAM address bus or enables the RAM outputs, so `BD` floats. The fetch window was computed but never connected to the memory.
+
+**Proposed change.** Connect `~{BitmapRead}` to `~{HFetchEnable}`, either by placing a `~{BitmapRead}` global label on U115 pin 8 or by renaming one of the two. **Please confirm** that U70 `CE` on `~{BitmapRead}` is intended. As drawn, the host-data transceiver is enabled *while the display reads*, which would put display data onto the host `XD` bus. Host access during the fetch window also needs an arbitration rule. That is outside this review.
+
+### F5 — Synchronous preload, reload and clear on clocks that stop during blanking (High)
+
+The F2 pattern appears again in two more places:
+
+- **U31** (BitmaPixelData): `CP` = `PixelClock`, `~PE` = net `~{MR}` (U136 pin 2, the inverse of `~{HCountEnable}`), D0–D3 = `+5V`. The intent is "preload 1111 during blanking, so the first edge in the window wraps to 0000". After F1 is fixed, U26 is held at 0 during blanking, so `PixelClock` is static. The preload never happens, and U31 starts each line wherever it stopped on the last one. That shifts the bit select by up to 7 pixels per line (X from power-up in simulation).
+- **U78–U81**: `~PE` = `Reload` (U104 pin 8, derived from `~{HSync}`) and `~MR` = `~{VSync}` / `~{RRMR}`. Both are synchronous, but the `~{HLoad}` clock will only toggle inside the load window (F3 fix). The row-start reload during HSync and the frame reset during VSync are both missed, so the picture rolls and shears.
+
+**Proposed change.** Clock U31 and U78–U81 from the continuous `14M`, and gate their counting with CEP/CET strobes (§6 option B). As a stop-gap for U31 alone, a 74LS161 with `~MR` on net `~{MR}` gives an asynchronous reset to 0000, which removes the X. The first pixel index is then offset (see F11), which option B fixes.
+
+### F6 — `PixelClock` and `LoadPixelData` run at the same rate (High)
+
+**Path.** The BitmapPixelCounter sheet is a copy of BitmapDataCounter:
+
+| Data side (load) | Pixel side (shift) | Function |
+|---|---|---|
+| U21 | U26 | 14M prescaler |
+| U22 | U27 | CPP select |
+| U23 | U28 | second divider |
+| U24 | U29 | BPP select |
+
+Both selects use the same inputs (CPP, then BPP choosing `PT3/PT2/PT1/PT0` for BPP=0..3). So `PixelClock` ≡ `LoadPixelData` in frequency, offset only by the 2-clock window difference.
+
+**Why it is wrong.** In BitmaPixelData, the 1 bpp mux **U33** (74LS151, enabled by `Pattern0` = BPP 0 from **U32**) uses select {S2,S1,S0} = {U31 Q1, U31 Q0, `PixelClock`}. It needs 4 `PixelClock` periods to walk 8 pixels, but a new byte arrives every `PixelClock` period. At 1 bpp the display would show bits 0–1 of byte *n*, bits 2–3 of byte *n+1*, and so on. 2 and 4 bpp have the equivalent mismatch.
+
+The data side is the one that is right. `LoadPixelData` = `PT0`·(8/bpp) is the correct *byte* rate when `PT0` is the pixel rate. The pixel side should not divide by BPP.
+
+**Proposed change.** `PixelClock` = `PT0` (CPP-selected only). Remove U28 and U29 from the clock path. Better still, drive the byte load from the shift counter itself, as in §6 option B: one chain, so the phase is correct by construction.
+
+### F7 — U30 is a transparent latch (High)
+
+**Path.** **U30** 74LS373: `LE` (pin 11) = `LoadPixelData`, `OE` = GND, D = `BMD[0..7]`, Q = `D0..D7` into U33–U39.
+
+**Why it fails.** `LoadPixelData` is a square wave, so U30 is transparent for half of every byte period. During that time the shift muxes see the live `BMD` bus. Once F3 is fixed, that bus changes when the address increments and as the RAM settles, so pixels from the *next* byte (or glitch values) are shown mid-byte.
+
+**Proposed change.** Replace U30 with an edge-triggered register.
+- **74LS374** is pin-compatible: pin 11 becomes CP (rising edge) and pin 1 stays `~OE`. Clock it on the byte boundary.
+- In option B, use a **74LS377** (8-bit D register with clock enable) clocked by `14M`, with `~E` = byte-load strobe.
+
+### F8 — Fixed 2-clock pipeline lead vs a variable byte period: each byte is captured at the end of its slot (High; the "late loading")
+
+**Path.** The viewport windows open at X = 36 (fetch), 38 (load) and 40 (count). That is a fixed 2 × 69.8 ns lead.
+
+The byte period is (8 / bpp) × 2^(CPP+1) × 69.8 ns, which ranges from 2 clocks (8 bpp, CPP 0) to 128 clocks (1 bpp, CPP 3).
+
+**Why it is late.** Assume F1 and F2 are fixed. U23 starts from 0 when the load window opens, and `LoadPixelData` is a *high* bit of U23. Take 1 bpp, CPP 0, where `PT0` = 14M/2 and a byte is 8 `PT0` periods:
+
+```
+X (14M clocks)   38   40   42 ... 48 ...      56 ...        64
+load window      |‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+U23 count        0    0    1   ... 4  ...      0(wrap) ...   4
+LoadPixelData    _____________________|‾‾‾‾‾‾‾‾‾‾|____________|‾‾‾
+U30 latch        holds last byte of PREVIOUS line | transparent | captures byte 0 at X≈56
+count window          |‾‾‾‾‾‾‾‾‾ pixels of byte 0 shown X≈40..56 ‾‾‾‾‾‾‾‾‾|
+```
+
+Byte 0 is captured at about X=56, when its own display slot is ending. Every later byte is shown while the register still holds the previous one, apart from the transparent half-period of F7. A fixed 2-clock lead cannot fix this, because the lead would need to be at least one byte period, and that is up to 128 clocks.
+
+**Proposed change.**
+1. Prime the pipeline: issue one byte-load strobe at the start of the load window (X≈38). The RAM address has been valid since the HSync row reload, so this loads byte 0 and increments the address.
+2. After that, load on the shift counter's last-pixel-of-byte strobe (§6 option B). Each byte is then in the display register before its first pixel, and the next byte has a full byte period to arrive from RAM.
+
+### F9 — RAM round-trip vs byte period (Medium; mode-specific)
+
+The budget runs from the address increment (made at the capture edge, as in F3) to data valid at the U30 inputs. Approximate LS maxima:
+
+| Stage | ns |
+|---|---|
+| Inverter (`~{HLoad}`) | 15 |
+| U78 CP→Q, plus carry into U79–U81 | 27 + ~35 |
+| U74/U75 74LS244 | 18 |
+| U71 CY62256-**70** t_AA | 70 |
+| U77 74LS244 | 18 |
+| U139 74LS157 | 18 |
+| U30 setup | 5 |
+| **Total** | **≈ 206** |
+
+Byte period, available time = (8/bpp) × 2^(CPP+1) × 69.8 ns:
+
+| Mode | Byte period | Margin |
+|---|---|---|
+| 8 bpp, CPP 0 | 140 ns | **−66 ns: fails** |
+| 4 bpp CPP 0 / 8 bpp CPP 1 | 279 ns | +73 ns |
+| 2 bpp CPP 0 and slower | ≥ 558 ns | ample |
+
+The chain into `LoadPixelData` itself also takes about 104 ns from a `14M` edge (U21 27 + U22 25 + U23 27 + U24 25), more than one `14M` period. That is one more reason to retire the ripple-derived clocks.
+
+**Proposed change.** Either drop or restrict the 8 bpp / CPP 0 mode, fit a faster SRAM (55 ns or better, same footprint), or add a second 74LS374 as a prefetch register so the RAM gets two byte periods. Option B removes the ripple chain from the budget.
+
+**Correction (after review; see §8).** The table above overstates the path. U78–U81 form a *synchronous* 74LS163 cascade, so all address bits change about 27 ns after the same clock edge; the "~35 ns carry" row does not apply. Under option B there is no `~{HLoad}` inverter either. U71 has also since been changed to an IS61C256AL-12TLI (12 ns). The revised path is roughly 27 (U78–U81) + 18 (U74/U75) + 12 (U71) + 18 (U77) + 18 (U139) + ~20 (74LS377 setup) ≈ **113 ns**, inside the 140 ns byte period of 8 bpp / CPP 0. Every mode now passes, so the prefetch 74LS374 is not needed.
+
+### F10 — Window enable generation: latency and decode hazards (Medium; hardware only)
+
+**Path.** X outputs feed the 74LS30/74LS20 partial decodes (U12, U13, U20, U112, U113), then the cross-coupled 74LS00 SR latches (U18, U114), then U115 74LS32, then U118/U128 74LS04, then 74LS163 `~MR`/`CET`.
+
+**Latency.** About 27 + 20 + 30 + 22 + 15 = 114 ns, plus 20 ns of setup, for roughly 134 ns. That is close to two `14M` periods (139.6 ns). The two chains use different gates, so one chain can start a clock later than the other, which jitters the 2-clock offset that F8 relies on.
+
+**Hazards.** At X 255 → 256 (0x0FF → 0x100), X8 rises while X1/X2/X3/X5/X6 fall. The 74LS163 tPLH is shorter than tPHL, so for a few ns every bit of `HEnd` (X3·X5·X6·X8), U13b (X2·X5·X6·X8) and U112 (X1·X2·X5·X6·X8) can be high together. That can reset the count, fetch and load latches at X=256 instead of 356–360. Zero-delay HDL cannot show this.
+
+**Proposed change.** Register the three window signals through a **74LS175** (quad D flip-flop) clocked by `14M`. Better still, replace the SR latches with JK or D flip-flops clocked by `14M`, set and reset by the decodes. This removes the glitches and gives a fixed one-clock latency on both chains.
+
+### F11 — `PixelClock` used as mux select S0 (Medium)
+
+**Path.** **U33–U39** 74LS151 pin 11 (S0) = `PixelClock`, S1 = U31 Q0 (`PT1`), S2 = U31 Q1 (`PT2`).
+
+**Why it fails.** On each rising edge, S0 goes 1 immediately while U31's Q changes about 20 ns later:
+- **Glitch.** For one tPD the index is {old Q, 1}, a wrong pixel.
+- **Wrong order.** In steady state, the high half-period shows index 2(n+1)+1 and the low half shows 2(n+1), so pixels come out as 1,0,3,2,5,4…
+
+**Proposed change.** Use U31 Q0/Q1/Q2 for S0/S1/S2, and clock U31 once per pixel (§6 option B).
+
+## 5. Minimal changes to unblock the HDL simulation (option A)
+
+These confirm the diagnosis with the fewest edits. They do **not** make the display correct: F6–F11 remain.
+
+1. Pin 9 (`~PE`) → `+5V` on **U21, U23, U26, U28**. Check the same strap on U1–U6 and U102 (F1).
+2. **U22** pin 1 and **U27** pin 1 → `GND`. Change **U23** and **U28** to **74LS161** (F2).
+3. Drive `~{HLoad}` with NOT `LoadPixelData`, using the spare U118 gate on pins 3/4 (F3).
+4. Connect `~{BitmapRead}` to `~{HFetchEnable}` (U115 pin 8), after confirming the U70 `CE` polarity (F4).
+5. **U31** → 74LS161 with `~MR` on net `~{MR}` (U136 pin 2), and `~PE` → `+5V` (F5, stop-gap).
+
+## 6. Recommended rework of the pixel data path (option B)
+
+The root cause behind F2, F5, F6, F8, F9 and F11 is the same: **ripple-derived and gated clocks combined with synchronous control inputs.** The standard fix is one clock domain with clock enables.
+
+1. **One clock.** U21, U31, U78–U81 and the display register run from `14M`. Retire the U22→U23→U24 and U26→U27→U28→U29 clock chains. The BitmapPixelCounter sheet becomes unnecessary.
+2. **Pixel strobe `PIXEN`.** U21 is the CPP prescaler (`~MR` = `CountEnable`, `~PE` = +5V). Use U22 to select a one-clock strobe every 2^(CPP+1) clocks: Q0 for ÷2, Q0·Q1 for ÷4, Q0·Q1·Q2 for ÷8, TC for ÷16. Each term needs one AND gate (74LS08/74LS21).
+3. **Pixel-in-byte counter.** U31 (CP = `14M`, CEP = CET = `PIXEN`, `~MR` = `CountEnable`; a 163 is fine here because its clock runs during blanking). Q0/Q1/Q2 drive S0/S1/S2 of U33–U39.
+4. **Byte-load strobe `LOADEN`** = `PIXEN` · last pixel of the byte for the selected BPP. Select it with U24 from {Q0·Q1·Q2, Q0·Q1, Q0, 1} for BPP 0..3. OR in one priming strobe when the load window opens (F8).
+5. **Display register.** U30 → **74LS377**: CP = `14M`, `~E` = NOT `LOADEN`, D = `BMD`.
+6. **Address counter.** U78–U81: CP = `14M`, CEP = `LOADEN`. Since the clock is continuous, `Reload` (`~PE`) and `~{VSync}`/`~{RRMR}` (`~MR`) now act during blanking (F3, F5). `~{HLoad}` is no longer needed as a clock.
+7. **RAM enable.** `~{BitmapRead}` = `~{HFetchEnable}` (F4).
+8. **Window flags.** Register `~{HFetchEnable}`, `~{HLoadEnable}` and `~{HCountEnable}` through a 74LS175 on `14M` (F10).
+9. **Fastest mode.** For 8 bpp / CPP 0, add a prefetch 74LS374 or a faster SRAM (F9).
+
+Expected timing with option B, for any mode:
+
+```
+14M        _|‾|_|‾|_|‾|_|‾|_|‾|_|‾|_ ...
+PIXEN      __|‾|_____|‾|_____|‾|____      (every 2^(CPP+1) clocks)
+U31 Q      ..6  |  7  |  0  |  1  ..
+LOADEN     ________|‾|_______________     (PIXEN while U31 = last pixel)
+U30(377) Q  byte n          | byte n+1    (captured on the same edge that U31 wraps to 0)
+IBA         n+1             | n+2         (incremented on that edge; RAM has a full byte period)
+```
+
+## 7. Not verified / open questions
+
+- **HDL model polarity of `~PE`** (see the note in §2). Please confirm which netlist and part models the simulation used.
+- **U70 74LS245 `CE` on `~{BitmapRead}`** (F4): is the host transceiver really meant to be enabled during display reads?
+- **2/4/8 bpp muxes.** U34–U39 and U40/U41 (74LS153) were only checked for their S0 wiring, not their full bit mapping.
+- **Connectors.** J7, J17, J46, J51, J59, J62, J73 and J93 suggest some signals may be meant to come from another module board. Inside this KiCad project no driver exists for `~{HLoad}` or `~{BitmapRead}`.
+- **Delay figures** are approximate LS worst-case values from memory of the TI datasheets. Re-check them against the exact parts and vendor before committing to the F9 margins.
+
+## 8. Applied changes (option B)
+
+Applied with the Konnect MCP server on 2026-12-10, after the user approved option B. **Nothing is committed and the PCB is untouched.** All new parts use the 74xx library and SOIC footprints; new notes on the sheets are red text beginning "OPTION B".
+
+**Rollback.** Before any edit, all 16 `.kicad_sch` files and `DIY-Video.kicad_pro` were copied to `.konnect/rollback/pre-optionB-20261210-202702/`, together with the Konnect snapshot `DIY-Video_pre-optionB_1796934446.pdf`. That copy **predates** the separate change of U71 to the IS61C256AL-12TLI in `bitmapMemory.kicad_sch`. Do not restore `bitmapMemory.kicad_sch` from it unless you also want to undo that swap. Every other sheet can be restored from it file by file.
+
+### 8.1 Edits by sheet
+
+| Sheet | Refs | Change | Nets |
+|---|---|---|---|
+| `xycounter.kicad_sch` | U1–U6 | `~PE` (pin 9) moved from GND to +5V, joined to CEP (F1) | +5V |
+| `AddressReguster.kicad_sch` | U102 | `~PE` moved from GND to +5V (F1) | +5V |
+| `AddressReguster.kicad_sch` | U78–U81 | CP moved from `~{HLoad}` (undriven) to `14M` (F3, F5) | 14M |
+| `AddressReguster.kicad_sch` | U78 | CET moved from +5V to `LOADEN`; the TC cascade carries the enable to U79–U81 | LOADEN |
+| `AddressReguster.kicad_sch` | J62 | Pin 4 (spare) now carries `LOADEN`; pin 1 `~{HLoad}` is left unused | LOADEN |
+| `BitmapPixelCounter.kicad_sch` | U26 | `~PE` moved to +5V. Q3/16T label removed; Q3 marked no-connect. TC labelled `TC26` | TC26 |
+| `BitmapPixelCounter.kicad_sch` | U27 | OEa moved from `~{HCountEnable}` to GND (F2). Inputs I0..I3 = 2T, T01, T012, TC26 (one-clock pulses every 2/4/8/16 clocks). Za drives `PixelClock` (now PIXEN, a 1-clock-wide enable) | PixelClock |
+| `BitmapPixelCounter.kicad_sch` | U28 | Shadow pixel-index counter: CP moved from PT0 to `14M`; CET = `PixelClock`; `~PE` and CEP = +5V; `~MR` = CountEnable (unchanged) | 14M, PixelClock |
+| `BitmapPixelCounter.kicad_sch` | U29 | I0..I3 = T123, T12, PT1, +5V (last pixel of the byte for 1/2/4/8 bpp). Za now drives local `LastPix`, not `PixelClock` | LastPix |
+| `BitmapPixelCounter.kicad_sch` | U150 (new 74LS08) | T01 = 2T·4T, T012 = T01·8T, T12 = PT1·PT2, T123 = T12·PT3 | — |
+| `BitmapPixelCounter.kicad_sch` | U151 (new 74LS08, gates A/B) | LDS = PixelClock·LastPix; Prime = CountEnable·`~{CEd}` | LDS, Prime |
+| `BitmapPixelCounter.kicad_sch` | U152 (new 74LS74, unit A) | D = CountEnable, CP = 14M, `~Q` = `~{CEd}` (CountEnable delayed one clock); `~S`/`~R` = +5V | ~{CEd} |
+| `BitmapPixelCounter.kicad_sch` | U153 (new 74LS32, gates A/B) | `LOADEN` = LDS + Prime (address advance, including the first-clock prime); DISPLD = LDS + `~{HCountEnable}` | LOADEN, DISPLD |
+| `BitmapPixelCounter.kicad_sch` | U128 (spare unit B, pins 3/4) | `LoadPixelData` = NOT DISPLD. **`LoadPixelData` is now active-low** (it drives the 74LS377 `~E`) | LoadPixelData |
+| `BitmaPixelData.kicad_sch` | U30 | 74LS373 replaced by 74LS377 (F7). Pin 1 `~E` = `LoadPixelData` (previously GND); pin 11 CP = `14M` (previously LE = `LoadPixelData`) | 14M, LoadPixelData |
+| `BitmaPixelData.kicad_sch` | U31 | CP moved from `PixelClock` to `14M`. CET = `PixelClock` (CEP still +5V). `~MR` moved from +5V to `~{MR}` (U136 output; low outside the window). `~PE` moved from `~{MR}` to +5V (F5) | 14M, PixelClock, ~{MR} |
+| `BitmaPixelData.kicad_sch` | U33 | S0/S1/S2 = PT1/PT2/PT3 (previously PixelClock/PT1/PT2) (F11) | PT1–PT3 |
+| `BitmaPixelData.kicad_sch` | U34, U35 | S0/S1 = PT1/PT2 (previously PixelClock/PT1); S2 stays GND | PT1, PT2 |
+| `BitmaPixelData.kicad_sch` | U36–U39 | S0 = PT1 (previously PixelClock) | PT1 |
+| `BitmaPixelData.kicad_sch` | J52 | Pin 4 (spare) now carries `14M`; its no-connect flag was removed | 14M |
+| `BitmapDataCounter.kicad_sch` | U24 | Za no longer drives `LoadPixelData` (marked no-connect). The U21–U24 chain is retired | — |
+| `viewport.kicad_sch` | U154 (new 74LS175) | Registers the U115 outputs on `14M`: D0/D1/D2 = HCE_RAW/HLE_RAW/HFE_RAW (renamed from U115 pins 3/6/8); Q0/Q1/Q2 drive `~{HCountEnable}` / `~{HLoadEnable}` / `~{HFetchEnable}` (F10). `~MR` = +5V, D3 = GND, unused outputs marked no-connect | 14M |
+| `viewport.kicad_sch` | U154 Q2 | `~{BitmapRead}` global label added on the same wire as `~{HFetchEnable}`, so U74/U75 OE, U137 and U83 are now driven (F4) | ~{BitmapRead} = ~{HFetchEnable} |
+| `bitmapMemory.kicad_sch` | — | Text note only (U70 question, below). No wiring changed on this sheet | — |
+
+### 8.2 How the new path works
+
+Everything is clocked by `14M`; the old ripple clocks now act only as enables.
+
+- U26 is a free-running prescaler, held at 0 outside the count window.
+- U27 picks a one-clock **PIXEN** (`PixelClock`) pulse every 2^(CPP+1) clocks.
+- U28 and U31 are identical pixel-index counters. Both advance on PIXEN and clear synchronously outside the window.
+- U29 flags the last pixel of each byte, chosen by BPP.
+- On the PIXEN pulse of the last pixel, LDS:
+  - loads the next byte into U30 (74LS377);
+  - advances the address counter (`LOADEN`).
+- Outside the count window U30 loads every clock, so it already holds byte 0 when the window opens. `Prime` advances the address once on the first window clock, so byte 1 is being fetched while byte 0 is shown.
+
+### 8.3 Step 9 (prefetch register)
+
+**Not fitted.** With the IS61C256AL-12TLI (12 ns) now at U71, and the synchronous address cascade, the read path is about 113 ns against 140 ns at 8 bpp / CPP 0 (see the F9 correction). Every mode passes.
+
+### 8.4 Open questions marked on the sheets (safest choice taken)
+
+1. **Connector pins.** The schematic nets are global, but the module boards do not yet bring these signals out:
+   - `14M` to the AddressRegister board (J60 is power only).
+   - `14M` to the viewport board (J43 is power only).
+   - `LOADEN` and `LoadPixelData` out of the PixelCounter board (J46 has no spare pin).
+   - J62-4 on AddressRegister and J52-4 on PixelData were spare and are now used.
+
+   The backplane (RegisterIO) connectors were **not** changed; they need new pins.
+2. **U70 CE polarity.** Left as wired. U70 (74LS245) is enabled whenever `~{BitmapRead}` is low, which now means during display fetch. If U70 is the host-side buffer, it probably needs the inverse. Confirm before layout.
+3. **`LoadPixelData` polarity changed** from active-high to active-low. The only consumer is U30 on the PixelData board (it now drives the 377 `~E`); the J17 pin on the retired DataCounter board is only a pass-through.
+4. **Retired DataCounter board** (U21–U24, U118). It is left in place with `~PE` still grounded. It can be depopulated or removed later.
+5. **Unused gates.** U151 C/D, U152 B and U153 C/D are not placed. Their inputs should be tied off at layout; ERC reports these as warnings.
+6. **Pixel order.** The 151 muxes keep the original pixel order (pixel 0 = I0). Their select bits now come from U31 Q0..Q2 instead of PixelClock/Q0/Q1.
+
+### 8.5 ERC against the baseline
+
+| | Errors | Warnings | Total |
+|---|---|---|---|
+| Before (baseline) | 311 | 370 | 681 |
+| After | **308** | 376 | 684 |
+
+- **Errors removed (3):** U128 pins 3/4 not connected and not driven (the spare inverter is now used).
+- **Warnings removed (1):** the isolated `PT3` label.
+- **No new errors.**
+- **New warnings (7):**
+  - `missing_unit` and `missing_input_pin` for the unplaced spare units of U151, U152 and U153 (6 in total).
+  - `multiple_net_names` on the deliberate `~{BitmapRead}` = `~{HFetchEnable}` merge (1).
+
+Not verified:
+- No HDL re-simulation has been run against the edited netlist.
+- The sheets have not been checked visually in eeschema for overlaps. New parts sit in empty areas, but text notes may sit near existing graphics.
