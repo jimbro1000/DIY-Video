@@ -722,6 +722,10 @@
     [
       "4d7b6db7-dff3-4c2f-9ce9-15f58ba26927",
       "RegisterInterface"
+    ],
+    [
+      "f2c5df72-fadb-4c13-aeaa-256cb176c111",
+      "AlphaGenerator"
     ]
   ],
   "text_variables": {}

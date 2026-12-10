@@ -2902,13 +2902,19 @@
 		(uuid "6d362d26-c600-462f-a6fc-39bf5fae1f60")
 	)
 	(junction
+		(at 151.13 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7ebf05a3-aec4-4945-8082-034103c7586b")
+	)
+	(junction
 		(at 85.09 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "84052e08-8440-447d-a083-e83b7fbbbb07")
 	)
 	(junction
-		(at 123.19 64.77)
+		(at 153.67 64.77)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8972aef3-4696-470b-8c17-5a5bcc08ea69")
@@ -2930,12 +2936,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "aa7f86ac-032d-4362-bbd0-27f2fc0445fc")
-	)
-	(junction
-		(at 120.65 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bd46f80c-6d59-48d1-b908-cda00a97aa38")
 	)
 	(junction
 		(at 82.55 35.56)
@@ -3055,17 +3055,7 @@
 	)
 	(bus
 		(pts
-			(xy 137.16 80.01) (xy 118.11 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e21b239-e374-4179-94a7-41c70d3c9bbd")
-	)
-	(bus
-		(pts
-			(xy 120.65 55.88) (xy 125.73 55.88)
+			(xy 151.13 59.69) (xy 156.21 59.69)
 		)
 		(stroke
 			(width 0)
@@ -3082,6 +3072,16 @@
 			(type default)
 		)
 		(uuid "0f72d179-080b-4d1d-bd20-bfbba38036a2")
+	)
+	(bus
+		(pts
+			(xy 133.35 44.45) (xy 133.35 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11942086-1cf3-4c22-92af-e36d79e471ca")
 	)
 	(bus
 		(pts
@@ -3122,6 +3122,26 @@
 			(type default)
 		)
 		(uuid "142cddf8-d234-4c60-b6b9-5823916e7885")
+	)
+	(bus
+		(pts
+			(xy 151.13 17.78) (xy 151.13 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1619d852-8ae5-4ce4-a28b-594eefbe02c8")
+	)
+	(bus
+		(pts
+			(xy 143.51 54.61) (xy 156.21 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "179007f2-4ef8-4e68-97f3-60bf2a943e27")
 	)
 	(bus
 		(pts
@@ -3185,7 +3205,7 @@
 	)
 	(bus
 		(pts
-			(xy 118.11 64.77) (xy 123.19 64.77)
+			(xy 118.11 64.77) (xy 153.67 64.77)
 		)
 		(stroke
 			(width 0)
@@ -3235,7 +3255,7 @@
 	)
 	(bus
 		(pts
-			(xy 118.11 55.88) (xy 120.65 55.88)
+			(xy 118.11 59.69) (xy 151.13 59.69)
 		)
 		(stroke
 			(width 0)
@@ -3305,7 +3325,7 @@
 	)
 	(bus
 		(pts
-			(xy 144.78 69.85) (xy 144.78 102.87)
+			(xy 175.26 69.85) (xy 175.26 102.87)
 		)
 		(stroke
 			(width 0)
@@ -3345,13 +3365,13 @@
 	)
 	(bus
 		(pts
-			(xy 120.65 55.88) (xy 120.65 17.78)
+			(xy 90.17 20.32) (xy 90.17 149.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "618ee4ad-7851-4c84-9cc8-82f22531386d")
+		(uuid "5dea5935-0b95-4812-b507-68226f05146b")
 	)
 	(bus
 		(pts
@@ -3415,13 +3435,23 @@
 	)
 	(bus
 		(pts
-			(xy 82.55 100.33) (xy 140.97 100.33)
+			(xy 82.55 100.33) (xy 171.45 100.33)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "7504940a-02d4-419e-b45b-45a6caafffd4")
+	)
+	(bus
+		(pts
+			(xy 118.11 80.01) (xy 167.64 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75cd21bd-4198-4bc7-8a99-8053685225f6")
 	)
 	(bus
 		(pts
@@ -3445,6 +3475,16 @@
 	)
 	(bus
 		(pts
+			(xy 127 25.4) (xy 127 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ee9552d-c9cf-41ab-a9c4-2ce9f28126aa")
+	)
+	(bus
+		(pts
 			(xy 85.09 102.87) (xy 85.09 118.11)
 		)
 		(stroke
@@ -3462,6 +3502,16 @@
 			(type default)
 		)
 		(uuid "82375dda-cdd8-424a-b5cb-c1d8fdc8e778")
+	)
+	(bus
+		(pts
+			(xy 143.51 44.45) (xy 143.51 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87cb0f94-5deb-409e-8cf4-fab2d97f1c12")
 	)
 	(bus
 		(pts
@@ -3485,6 +3535,16 @@
 	)
 	(bus
 		(pts
+			(xy 127 20.32) (xy 90.17 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f6b2fba-db02-40da-a743-f8295d3c77d3")
+	)
+	(bus
+		(pts
 			(xy 80.01 30.48) (xy 85.09 30.48)
 		)
 		(stroke
@@ -3505,7 +3565,7 @@
 	)
 	(bus
 		(pts
-			(xy 140.97 69.85) (xy 140.97 100.33)
+			(xy 171.45 69.85) (xy 171.45 100.33)
 		)
 		(stroke
 			(width 0)
@@ -3545,23 +3605,13 @@
 	)
 	(bus
 		(pts
-			(xy 123.19 64.77) (xy 125.73 64.77)
+			(xy 153.67 64.77) (xy 156.21 64.77)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a6d14f82-5f6d-4118-9c07-92d398fee533")
-	)
-	(bus
-		(pts
-			(xy 80.01 149.86) (xy 90.17 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9e34740-3f79-434b-ba45-963f3bee5e95")
 	)
 	(wire
 		(pts
@@ -3625,6 +3675,16 @@
 	)
 	(bus
 		(pts
+			(xy 138.43 85.09) (xy 138.43 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd6d9e6a-e896-4d4b-a097-72b7f31bf88f")
+	)
+	(bus
+		(pts
 			(xy 85.09 118.11) (xy 85.09 142.24)
 		)
 		(stroke
@@ -3632,6 +3692,16 @@
 			(type default)
 		)
 		(uuid "cd882a12-9c4c-4172-9af6-94837f3e6ee4")
+	)
+	(bus
+		(pts
+			(xy 118.11 54.61) (xy 133.35 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d53de4b1-ea1d-4aa3-aee8-bc97b6d61617")
 	)
 	(wire
 		(pts
@@ -3655,7 +3725,7 @@
 	)
 	(bus
 		(pts
-			(xy 123.19 64.77) (xy 123.19 21.59)
+			(xy 153.67 64.77) (xy 153.67 21.59)
 		)
 		(stroke
 			(width 0)
@@ -3665,17 +3735,7 @@
 	)
 	(bus
 		(pts
-			(xy 90.17 60.96) (xy 95.25 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0e97dd9-5bb4-4517-95a5-b102be5fca87")
-	)
-	(bus
-		(pts
-			(xy 137.16 69.85) (xy 137.16 80.01)
+			(xy 167.64 69.85) (xy 167.64 80.01)
 		)
 		(stroke
 			(width 0)
@@ -3695,17 +3755,27 @@
 	)
 	(bus
 		(pts
-			(xy 90.17 149.86) (xy 90.17 60.96)
+			(xy 118.11 85.09) (xy 138.43 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fddcca00-8dbc-444c-828c-6553019f0457")
+		(uuid "e8986250-f03b-41c7-9a3a-181d6e2a2140")
 	)
 	(bus
 		(pts
-			(xy 144.78 102.87) (xy 85.09 102.87)
+			(xy 90.17 149.86) (xy 80.01 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4509ac8-5e1f-4624-b91c-f567dfe8845f")
+	)
+	(bus
+		(pts
+			(xy 175.26 102.87) (xy 85.09 102.87)
 		)
 		(stroke
 			(width 0)
@@ -3885,7 +3955,7 @@
 	)
 	(hierarchical_label "A[0..15]"
 		(shape input)
-		(at 120.65 17.78 0)
+		(at 151.13 17.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3907,7 +3977,7 @@
 	)
 	(hierarchical_label "XD[0..7]"
 		(shape bidirectional)
-		(at 123.19 21.59 0)
+		(at 153.67 21.59 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4526,7 +4596,7 @@
 		)
 	)
 	(sheet
-		(at 125.73 25.4)
+		(at 156.21 25.4)
 		(size 25.4 19.05)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4542,7 +4612,7 @@
 		)
 		(uuid "25335e3c-1453-492b-87b7-721711cc1bbb")
 		(property "Sheetname" "ControlRegisterBankSelect"
-			(at 125.73 24.6884 0)
+			(at 156.21 24.6884 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4551,7 +4621,7 @@
 			)
 		)
 		(property "Sheetfile" "RegisterBank.kicad_sch"
-			(at 125.73 45.0346 0)
+			(at 156.21 45.0346 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4614,6 +4684,16 @@
 		(pin "RR[0..1]" input
 			(at 118.11 80.01 0)
 			(uuid "97636f63-bce4-4363-9a20-e3a72eee616f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RC[0..4]" input
+			(at 118.11 85.09 0)
+			(uuid "c1d072e9-817d-4dc6-83f8-9fc48f3deb8b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4940,7 +5020,7 @@
 		)
 	)
 	(sheet
-		(at 125.73 50.8)
+		(at 156.21 50.8)
 		(size 25.4 19.05)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4956,7 +5036,7 @@
 		)
 		(uuid "b4a8dfc1-0243-4f05-9d5e-7b1cd7a9c491")
 		(property "Sheetname" "ControlRegisters"
-			(at 125.73 50.0884 0)
+			(at 156.21 50.0884 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4965,7 +5045,7 @@
 			)
 		)
 		(property "Sheetfile" "controlRegisters.kicad_sch"
-			(at 125.73 70.4346 0)
+			(at 156.21 70.4346 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4974,7 +5054,7 @@
 			)
 		)
 		(pin "A[0..15]" input
-			(at 125.73 55.88 180)
+			(at 156.21 59.69 180)
 			(uuid "01ec8eb5-c0e7-4508-8f7a-e0f9b68b1a3c")
 			(effects
 				(font
@@ -4984,7 +5064,7 @@
 			)
 		)
 		(pin "XD[0..7]" bidirectional
-			(at 125.73 64.77 180)
+			(at 156.21 64.77 180)
 			(uuid "37527cdb-daae-4e77-84fa-3c093f400d54")
 			(effects
 				(font
@@ -4994,7 +5074,7 @@
 			)
 		)
 		(pin "CPP[0..1]" output
-			(at 140.97 69.85 270)
+			(at 171.45 69.85 270)
 			(uuid "e562a94e-8e23-4776-91f0-963adcf4fcc8")
 			(effects
 				(font
@@ -5004,7 +5084,7 @@
 			)
 		)
 		(pin "RR[0..1]" output
-			(at 137.16 69.85 270)
+			(at 167.64 69.85 270)
 			(uuid "7a80c64f-7af4-4cdb-ad71-3b62ad755091")
 			(effects
 				(font
@@ -5014,8 +5094,28 @@
 			)
 		)
 		(pin "BPP[0..1]" output
-			(at 144.78 69.85 270)
+			(at 175.26 69.85 270)
 			(uuid "b95a3a14-ed14-4ff3-80bb-f80c7b6ce516")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FontMap[0..1]" output
+			(at 156.21 54.61 180)
+			(uuid "5e31e084-134d-427c-8a9c-4a024972eb06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "Border[0..3]" output
+			(at 179.07 69.85 270)
+			(uuid "a60f6dff-f01b-4745-8ea5-c44535914ffd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5065,34 +5165,14 @@
 				(justify left top)
 			)
 		)
-		(pin "BD[0..7]" output
-			(at 95.25 60.96 180)
-			(uuid "b411dcbe-47b6-4bfa-98e3-c4fdc0c64638")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "A[0..15]" input
-			(at 118.11 55.88 0)
+			(at 118.11 59.69 0)
 			(uuid "5c7aef13-034f-4bb9-ab4b-ffadfb26af4d")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-		(pin "IBA[0..14]" input
-			(at 95.25 64.77 180)
-			(uuid "8fcb38e6-5fa4-4a4d-800c-89e515913975")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 		(pin "XD[0..7]" bidirectional
@@ -5103,6 +5183,26 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "BD[0..7]" output
+			(at 118.11 54.61 0)
+			(uuid "7bbd3bfc-b6f9-47e9-a53c-8507f64ef717")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "IBA[0..14]" input
+			(at 95.25 64.77 180)
+			(uuid "24cc5b59-df05-44f6-9778-5c5b0088ce0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
@@ -5171,6 +5271,88 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678"
 					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 123.19 25.4)
+		(size 24.13 19.05)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f2c5df72-fadb-4c13-aeaa-256cb176c111")
+		(property "Sheetname" "AlphaGenerator"
+			(at 123.19 24.6884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "alpha.kicad_sch"
+			(at 123.19 45.0346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BMD[0..7]" input
+			(at 127 25.4 90)
+			(uuid "e7f00358-2ede-4a8d-bca1-5eb17aaa4607")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BD[0..7]" input
+			(at 133.35 44.45 270)
+			(uuid "4b608f0a-4ac0-4295-a34c-84cd9538789f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RC[0..4]" output
+			(at 138.43 44.45 270)
+			(uuid "a12c575a-4de1-44de-a8ff-6ae57009fa1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FontMap[0..1]" input
+			(at 143.51 44.45 270)
+			(uuid "67284fc6-cb6b-46e7-a581-82ed743679be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678"
+					(page "16")
 				)
 			)
 		)
@@ -5475,9 +5657,19 @@
 				(justify right)
 			)
 		)
-		(pin "BD[0..7]" input
+		(pin "BMD[0..7]" input
 			(at 80.01 149.86 0)
-			(uuid "bae8b33d-b43b-450b-b4c5-5a6001824b68")
+			(uuid "e73a47e9-b133-4109-8541-29cb229c495b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DefaultPalette[0..3]" input
+			(at 80.01 146.05 0)
+			(uuid "0531cefe-3c8d-49ba-b279-d9135a053f39")
 			(effects
 				(font
 					(size 1.27 1.27)

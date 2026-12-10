@@ -256,6 +256,153 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "PCM_Device_AKL:Ferrite_Bead"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "FB"
+				(at 0 4.572 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Ferrite_Bead"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 3.302 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Ferrite bead, Alternate KiCAD Library"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "ferrite bead emc"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Ferrite_Bead_0_1"
+				(rectangle
+					(start -2.54 1.016)
+					(end 2.54 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Ferrite_Bead_1_1"
+				(rectangle
+					(start -2.54 -0.508)
+					(end 2.54 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at -3.81 0 0)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+1V2"
 			(power)
 			(pin_numbers
@@ -1007,12 +1154,6 @@
 		(uuid "09ed9305-c372-4994-b162-40714831f9ae")
 	)
 	(junction
-		(at 130.81 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0e8b861f-22ad-4c87-a008-798a4666a514")
-	)
-	(junction
 		(at 50.8 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1055,7 +1196,7 @@
 		(uuid "43639e95-2460-4fe0-aada-0108fdbef63a")
 	)
 	(junction
-		(at 144.78 46.99)
+		(at 154.94 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "441f928e-30e8-4c2d-b9de-190dcd03aa01")
@@ -1067,13 +1208,13 @@
 		(uuid "5d20e0be-4339-4427-b019-d33b75090f47")
 	)
 	(junction
-		(at 115.57 46.99)
+		(at 107.95 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "652fa6c3-50d9-4f95-adf8-7bb4998d131a")
 	)
 	(junction
-		(at 115.57 39.37)
+		(at 107.95 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6b9bf486-8d69-4ede-bd1e-34da0c7336ad")
@@ -1085,34 +1226,22 @@
 		(uuid "7a44b58b-3ded-4e2b-b4b7-031e39577714")
 	)
 	(junction
-		(at 144.78 39.37)
+		(at 154.94 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "923e40ea-399f-497b-bbcc-5dc1bca97343")
 	)
 	(junction
-		(at 158.75 39.37)
+		(at 179.07 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "95b8749c-eb20-4c4e-b47b-324311c96b13")
-	)
-	(junction
-		(at 115.57 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9c5a92c2-73d0-4b3c-a64e-78e283895e91")
 	)
 	(junction
 		(at 86.6016 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a2af8c69-d028-4e9c-9ec8-78783336a54d")
-	)
-	(junction
-		(at 144.78 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a59e2807-2454-4247-907a-3fd53ae038c4")
 	)
 	(junction
 		(at 130.81 46.99)
@@ -1740,16 +1869,6 @@
 		)
 		(uuid "0e52acaa-b7ec-410d-8c9e-800ff2532a4f")
 	)
-	(wire
-		(pts
-			(xy 115.57 31.75) (xy 115.57 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e54dccb-9b55-4a8d-8d0d-09bddaece818")
-	)
 	(bus
 		(pts
 			(xy 160.02 100.33) (xy 160.02 102.87)
@@ -1992,6 +2111,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 31.75) (xy 135.89 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "211ec699-e366-4c01-8ea5-a9e6614deb78")
+	)
+	(wire
+		(pts
 			(xy 66.04 137.16) (xy 68.511 137.16)
 		)
 		(stroke
@@ -2032,7 +2161,17 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 31.75) (xy 158.75 33.02)
+			(xy 95.25 31.75) (xy 91.44 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2965614f-4ac9-44a6-887e-2b725bb68bbb")
+	)
+	(wire
+		(pts
+			(xy 179.07 31.75) (xy 179.07 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2102,7 +2241,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 38.1) (xy 158.75 39.37)
+			(xy 179.07 38.1) (xy 179.07 39.37)
 		)
 		(stroke
 			(width 0)
@@ -2222,7 +2361,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 31.75) (xy 144.78 33.02)
+			(xy 154.94 31.75) (xy 154.94 33.02)
 		)
 		(stroke
 			(width 0)
@@ -2249,6 +2388,16 @@
 			(type default)
 		)
 		(uuid "40b0d5b5-f59f-4790-929d-72163831274b")
+	)
+	(wire
+		(pts
+			(xy 107.95 31.75) (xy 107.95 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41ff5b89-b8e8-42df-9815-4df3f6c198ed")
 	)
 	(bus
 		(pts
@@ -2352,6 +2501,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 31.75) (xy 107.95 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d40caef-88d9-4eca-a27f-613caad4aa49")
+	)
+	(wire
+		(pts
 			(xy 162.56 82.55) (xy 165.1 82.55)
 		)
 		(stroke
@@ -2359,6 +2518,16 @@
 			(type default)
 		)
 		(uuid "4ddd34e8-3fd4-4853-8f6d-13ce3c87adcb")
+	)
+	(wire
+		(pts
+			(xy 171.45 31.75) (xy 179.07 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4de8a14c-e01f-4bfb-b9ea-1658371decf6")
 	)
 	(bus
 		(pts
@@ -2379,16 +2548,6 @@
 			(type default)
 		)
 		(uuid "503f46e7-4893-41f5-ba17-890537e88d8b")
-	)
-	(wire
-		(pts
-			(xy 130.81 31.75) (xy 144.78 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5271e46f-a4be-49a2-b8d7-7a6f75a8a611")
 	)
 	(wire
 		(pts
@@ -2492,13 +2651,23 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 46.99) (xy 115.57 46.99)
+			(xy 91.44 46.99) (xy 107.95 46.99)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "5e4c4cc9-d3ec-4781-9a0d-7711ebd63f3e")
+	)
+	(wire
+		(pts
+			(xy 163.83 31.75) (xy 160.02 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e52d4f2-28a8-4f17-bd0b-d5af63e99ed8")
 	)
 	(bus
 		(pts
@@ -2572,7 +2741,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 46.99) (xy 144.78 45.72)
+			(xy 154.94 46.99) (xy 154.94 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2782,7 +2951,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 46.99) (xy 158.75 45.72)
+			(xy 179.07 46.99) (xy 179.07 45.72)
 		)
 		(stroke
 			(width 0)
@@ -3022,6 +3191,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 31.75) (xy 130.81 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cb28afd-cdf0-4165-9a62-f15142f397fe")
+	)
+	(wire
+		(pts
 			(xy 53.34 80.01) (xy 52.07 80.01)
 		)
 		(stroke
@@ -3192,7 +3371,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 38.1) (xy 144.78 39.37)
+			(xy 154.94 38.1) (xy 154.94 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3282,7 +3461,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 38.1) (xy 115.57 39.37)
+			(xy 107.95 38.1) (xy 107.95 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3332,7 +3511,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 39.37) (xy 153.67 39.37)
+			(xy 154.94 39.37) (xy 163.83 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3382,7 +3561,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 39.37) (xy 167.64 39.37)
+			(xy 179.07 39.37) (xy 187.96 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3472,6 +3651,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 31.75) (xy 111.76 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad86551c-1209-40f7-80cf-8e1dc2a15622")
+	)
+	(wire
+		(pts
 			(xy 76.2 102.87) (xy 74.93 102.87)
 		)
 		(stroke
@@ -3509,6 +3698,16 @@
 			(type default)
 		)
 		(uuid "b3be155d-09a4-4f02-ad2c-920679c66990")
+	)
+	(wire
+		(pts
+			(xy 147.32 31.75) (xy 154.94 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b59f48aa-ed52-437d-b676-08c3c78a81fb")
 	)
 	(bus
 		(pts
@@ -3612,7 +3811,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 39.37) (xy 144.78 40.64)
+			(xy 154.94 39.37) (xy 154.94 40.64)
 		)
 		(stroke
 			(width 0)
@@ -3662,16 +3861,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 31.75) (xy 130.81 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3f2ef6b-65bf-4ad0-82e0-4dec4a5ab995")
-	)
-	(wire
-		(pts
 			(xy 177.8 92.71) (xy 180.34 92.71)
 		)
 		(stroke
@@ -3682,7 +3871,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 39.37) (xy 158.75 40.64)
+			(xy 179.07 39.37) (xy 179.07 40.64)
 		)
 		(stroke
 			(width 0)
@@ -3692,7 +3881,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 39.37) (xy 115.57 40.64)
+			(xy 107.95 39.37) (xy 107.95 40.64)
 		)
 		(stroke
 			(width 0)
@@ -3749,16 +3938,6 @@
 			(type default)
 		)
 		(uuid "ccec5b77-fc07-43be-89a9-30f40c7a0aad")
-	)
-	(wire
-		(pts
-			(xy 144.78 31.75) (xy 158.75 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccf8cfd3-dccb-469b-ac88-fa77e8830901")
 	)
 	(wire
 		(pts
@@ -3902,7 +4081,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 39.37) (xy 124.46 39.37)
+			(xy 107.95 39.37) (xy 116.84 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3962,7 +4141,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 46.99) (xy 158.75 46.99)
+			(xy 154.94 46.99) (xy 179.07 46.99)
 		)
 		(stroke
 			(width 0)
@@ -3992,7 +4171,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 46.99) (xy 144.78 46.99)
+			(xy 130.81 46.99) (xy 154.94 46.99)
 		)
 		(stroke
 			(width 0)
@@ -4012,7 +4191,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 46.99) (xy 115.57 46.99)
+			(xy 130.81 46.99) (xy 107.95 46.99)
 		)
 		(stroke
 			(width 0)
@@ -4142,7 +4321,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 46.99) (xy 115.57 45.72)
+			(xy 107.95 46.99) (xy 107.95 45.72)
 		)
 		(stroke
 			(width 0)
@@ -4169,16 +4348,6 @@
 			(type default)
 		)
 		(uuid "f9aaf05b-2d34-4913-8d49-11a851fb90a0")
-	)
-	(wire
-		(pts
-			(xy 111.76 31.75) (xy 115.57 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9dcc535-3772-42b1-a8e0-4c769fe2bdf6")
 	)
 	(wire
 		(pts
@@ -5215,7 +5384,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 144.78 43.18 0)
+		(at 154.94 43.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5224,7 +5393,7 @@
 		(fields_autoplaced yes)
 		(uuid "02dc7e8b-6bfa-419e-a661-42b0c2846ab7")
 		(property "Reference" "R6"
-			(at 147.32 41.9099 0)
+			(at 157.48 41.9099 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -5233,7 +5402,7 @@
 			)
 		)
 		(property "Value" "50R"
-			(at 147.32 44.4499 0)
+			(at 157.48 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5242,7 +5411,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 144.78 43.18 0)
+			(at 154.94 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5251,7 +5420,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 144.78 43.18 0)
+			(at 154.94 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5260,7 +5429,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 144.78 43.18 0)
+			(at 154.94 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5418,6 +5587,138 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 160.02 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "049a77ca-c6c4-4cf1-a8c8-fdf6e0b141d3")
+		(property "Reference" "#PWR0512"
+			(at 160.02 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 160.02 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 160.02 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a9b95e6d-468d-4c5a-bab5-885b5d04bbaf")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "#PWR0512")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 111.76 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0520023e-0468-4099-8bbf-72bb8487d35e")
+		(property "Reference" "#PWR0510"
+			(at 111.76 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 111.76 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 111.76 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "55b5e94a-3653-4d3b-8a4a-923efdb6237f")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "#PWR0510")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:NetTie_2")
 		(at 91.44 137.16 0)
 		(unit 1)
@@ -5553,7 +5854,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 124.46 39.37 0)
+		(at 116.84 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5562,7 +5863,7 @@
 		(fields_autoplaced yes)
 		(uuid "0dbe07c7-28b3-4c50-b30b-26dcb618a50d")
 		(property "Reference" "#PWR0132"
-			(at 124.46 43.18 0)
+			(at 116.84 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5571,7 +5872,7 @@
 			)
 		)
 		(property "Value" "+3.3V"
-			(at 124.46 34.29 0)
+			(at 116.84 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5579,7 +5880,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 39.37 0)
+			(at 116.84 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5588,7 +5889,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 39.37 0)
+			(at 116.84 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5597,7 +5898,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 124.46 39.37 0)
+			(at 116.84 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5686,8 +5987,74 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 135.89 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1790826b-f87b-4528-9c5f-64f5b80c9d88")
+		(property "Reference" "#PWR0511"
+			(at 135.89 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 135.89 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 135.89 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 135.89 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d5db2a09-634c-488c-9b0f-ed056a92b9b1")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "#PWR0511")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
-		(at 115.57 35.56 0)
+		(at 107.95 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5696,7 +6063,7 @@
 		(fields_autoplaced yes)
 		(uuid "183b7d5d-d665-4e70-83e4-5af442f66479")
 		(property "Reference" "R1"
-			(at 118.11 34.2899 0)
+			(at 110.49 34.2899 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -5705,7 +6072,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 118.11 36.8299 0)
+			(at 110.49 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5714,7 +6081,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 115.57 35.56 0)
+			(at 107.95 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5723,7 +6090,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 115.57 35.56 0)
+			(at 107.95 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5732,7 +6099,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 115.57 35.56 0)
+			(at 107.95 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7915,7 +8282,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 111.76 46.99 0)
+		(at 91.44 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7924,7 +8291,7 @@
 		(fields_autoplaced yes)
 		(uuid "6ce34254-96b1-487d-82f9-af325ae7c66f")
 		(property "Reference" "#PWR0131"
-			(at 111.76 53.34 0)
+			(at 91.44 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7933,7 +8300,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 111.76 52.07 0)
+			(at 91.44 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7941,7 +8308,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 46.99 0)
+			(at 91.44 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7950,7 +8317,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 46.99 0)
+			(at 91.44 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7959,7 +8326,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 111.76 46.99 0)
+			(at 91.44 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8254,6 +8621,74 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_Device_AKL:Ferrite_Bead")
+		(at 167.64 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7d550dfe-20b7-4aea-82b4-89f738135245")
+		(property "Reference" "FB4"
+			(at 167.64 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Ferrite_Bead"
+			(at 167.64 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Ferrite_SMD_AKL:Ferrite_0603_1608Metric"
+			(at 167.64 28.448 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 167.64 31.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Ferrite bead, Alternate KiCAD Library"
+			(at 167.64 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f9f44f19-16b1-42ad-8af2-9f5c17b9b8cc")
+		)
+		(pin "2"
+			(uuid "9e582343-e75e-47d9-a37d-c4741a125f5f")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "FB4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+1V5")
 		(at 49.53 138.43 0)
 		(unit 1)
@@ -8448,6 +8883,74 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
 					(reference "#PWR0147")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Device_AKL:Ferrite_Bead")
+		(at 119.38 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e3de73b-d518-4ce8-b1fa-a9c69cf25ef4")
+		(property "Reference" "FB2"
+			(at 119.38 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Ferrite_Bead"
+			(at 119.38 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Ferrite_SMD_AKL:Ferrite_0603_1608Metric"
+			(at 119.38 28.448 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 119.38 31.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Ferrite bead, Alternate KiCAD Library"
+			(at 119.38 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38620485-56ad-486e-b70b-1e60c1b83397")
+		)
+		(pin "2"
+			(uuid "221e1fff-d4c2-4340-a83b-2eef3923aea2")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "FB2")
 					(unit 1)
 				)
 			)
@@ -8785,7 +9288,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 144.78 35.56 0)
+		(at 154.94 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8794,7 +9297,7 @@
 		(fields_autoplaced yes)
 		(uuid "a51a8fb3-1243-45c0-9db2-0f004163ebbd")
 		(property "Reference" "R5"
-			(at 147.32 34.2899 0)
+			(at 157.48 34.2899 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -8803,7 +9306,7 @@
 			)
 		)
 		(property "Value" "180R"
-			(at 147.32 36.8299 0)
+			(at 157.48 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8812,7 +9315,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 144.78 35.56 0)
+			(at 154.94 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8821,7 +9324,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 144.78 35.56 0)
+			(at 154.94 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8830,7 +9333,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 144.78 35.56 0)
+			(at 154.94 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8848,6 +9351,74 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
 					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Device_AKL:Ferrite_Bead")
+		(at 143.51 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a6696943-3af2-4d5c-9637-10a03a2e7eb2")
+		(property "Reference" "FB3"
+			(at 143.51 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Ferrite_Bead"
+			(at 143.51 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Ferrite_SMD_AKL:Ferrite_0603_1608Metric"
+			(at 143.51 28.448 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 143.51 31.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Ferrite bead, Alternate KiCAD Library"
+			(at 143.51 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "066191ee-9d32-4e21-8829-055368ce5807")
+		)
+		(pin "2"
+			(uuid "fea1b7fb-3da9-4ee1-b804-5ffdd871492f")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "FB3")
 					(unit 1)
 				)
 			)
@@ -8987,7 +9558,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 111.76 31.75 0)
+		(at 91.44 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8996,7 +9567,7 @@
 		(fields_autoplaced yes)
 		(uuid "b1b33f36-2b2d-4275-b902-c0b0f77ef959")
 		(property "Reference" "#PWR0130"
-			(at 111.76 35.56 0)
+			(at 91.44 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9005,7 +9576,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 111.76 26.67 0)
+			(at 91.44 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9013,7 +9584,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 31.75 0)
+			(at 91.44 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9022,7 +9593,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 31.75 0)
+			(at 91.44 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9031,7 +9602,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 111.76 31.75 0)
+			(at 91.44 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9385,7 +9956,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 158.75 43.18 0)
+		(at 179.07 43.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9394,7 +9965,7 @@
 		(fields_autoplaced yes)
 		(uuid "c609bdf5-b281-4539-857e-859918b1dd0f")
 		(property "Reference" "R8"
-			(at 161.29 41.9099 0)
+			(at 181.61 41.9099 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -9403,7 +9974,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 161.29 44.4499 0)
+			(at 181.61 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9412,7 +9983,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 158.75 43.18 0)
+			(at 179.07 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9421,7 +9992,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 158.75 43.18 0)
+			(at 179.07 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9430,7 +10001,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 158.75 43.18 0)
+			(at 179.07 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9521,7 +10092,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 115.57 43.18 0)
+		(at 107.95 43.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9530,7 +10101,7 @@
 		(fields_autoplaced yes)
 		(uuid "c99c7f5c-2878-42d8-b6be-016672ac3d2b")
 		(property "Reference" "R2"
-			(at 118.11 41.9099 0)
+			(at 110.49 41.9099 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -9539,7 +10110,7 @@
 			)
 		)
 		(property "Value" "200R"
-			(at 118.11 44.4499 0)
+			(at 110.49 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9548,7 +10119,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 115.57 43.18 0)
+			(at 107.95 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9557,7 +10128,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 115.57 43.18 0)
+			(at 107.95 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9566,7 +10137,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 115.57 43.18 0)
+			(at 107.95 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9729,7 +10300,7 @@
 	)
 	(symbol
 		(lib_id "power:+1V2")
-		(at 153.67 39.37 0)
+		(at 163.83 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9738,7 +10309,7 @@
 		(fields_autoplaced yes)
 		(uuid "cf3c3194-7863-4858-a8fc-755c71b284e4")
 		(property "Reference" "#PWR0134"
-			(at 153.67 43.18 0)
+			(at 163.83 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9747,7 +10318,7 @@
 			)
 		)
 		(property "Value" "+1V2"
-			(at 153.67 34.29 0)
+			(at 163.83 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9755,7 +10326,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.67 39.37 0)
+			(at 163.83 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9764,7 +10335,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 39.37 0)
+			(at 163.83 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9773,7 +10344,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+1V2\""
-			(at 153.67 39.37 0)
+			(at 163.83 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9997,7 +10568,7 @@
 	)
 	(symbol
 		(lib_id "power:+1V5")
-		(at 167.64 39.37 0)
+		(at 187.96 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10006,7 +10577,7 @@
 		(fields_autoplaced yes)
 		(uuid "d2bb86bb-22e7-45c1-ab2d-85a4f04e741e")
 		(property "Reference" "#PWR0135"
-			(at 167.64 43.18 0)
+			(at 187.96 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10015,7 +10586,7 @@
 			)
 		)
 		(property "Value" "+1V5"
-			(at 167.64 34.29 0)
+			(at 187.96 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10023,7 +10594,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 39.37 0)
+			(at 187.96 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10032,7 +10603,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 39.37 0)
+			(at 187.96 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10041,7 +10612,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+1V5\""
-			(at 167.64 39.37 0)
+			(at 187.96 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10741,7 +11312,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 158.75 35.56 0)
+		(at 179.07 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10750,7 +11321,7 @@
 		(fields_autoplaced yes)
 		(uuid "f1357f02-151e-4cf3-9a5b-10f5ae2b0b97")
 		(property "Reference" "R7"
-			(at 161.29 34.2899 0)
+			(at 181.61 34.2899 0)
 			(effects
 				(font
 					(size 1.016 1.016)
@@ -10759,7 +11330,7 @@
 			)
 		)
 		(property "Value" "200R"
-			(at 161.29 36.8299 0)
+			(at 181.61 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10768,7 +11339,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 158.75 35.56 0)
+			(at 179.07 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10777,7 +11348,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 158.75 35.56 0)
+			(at 179.07 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10786,7 +11357,7 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
-			(at 158.75 35.56 0)
+			(at 179.07 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11006,6 +11577,74 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
 					(reference "NT10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Device_AKL:Ferrite_Bead")
+		(at 99.06 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f83175c0-2ea8-4e09-88d8-351d7977f514")
+		(property "Reference" "FB1"
+			(at 99.06 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Ferrite_Bead"
+			(at 99.06 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Ferrite_SMD_AKL:Ferrite_0603_1608Metric"
+			(at 99.06 28.448 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 99.06 31.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Ferrite bead, Alternate KiCAD Library"
+			(at 99.06 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e4fccd03-7420-4a72-89d9-81e9072ed7ff")
+		)
+		(pin "2"
+			(uuid "d839e46c-c59d-4c1b-a9ee-dc9a5d24d5d4")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/7d1a0479-3511-4068-9ad0-30b49a8c1001"
+					(reference "FB1")
 					(unit 1)
 				)
 			)
