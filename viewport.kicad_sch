@@ -6722,28 +6722,112 @@
 		(uuid "f98fe8d2-fb66-4f67-b5fa-cbc0ff0f8307")
 	)
 	(no_connect
+		(at 308.61 120.65)
+		(uuid "02afbfc3-f84c-4fca-8842-6ab03bf5febe")
+	)
+	(no_connect
 		(at 176.53 36.83)
 		(uuid "1d1964ec-ee3e-4706-bcd8-1a6c61ae7175")
+	)
+	(no_connect
+		(at 308.61 96.52)
+		(uuid "1dc8d890-c327-4e8b-9ffb-5b112486b069")
+	)
+	(no_connect
+		(at 309.88 78.74)
+		(uuid "1ea00ac8-b01a-47c6-9b40-ce207541496d")
 	)
 	(no_connect
 		(at 22.86 81.28)
 		(uuid "25d4c577-7a66-448a-959b-4e71b308e771")
 	)
 	(no_connect
+		(at 334.01 115.57)
+		(uuid "505b9a6e-0fb2-4f3f-acab-c5669219c063")
+	)
+	(no_connect
+		(at 308.61 132.08)
+		(uuid "523c7140-5a98-4354-af32-a508ec91c355")
+	)
+	(no_connect
+		(at 349.25 99.06)
+		(uuid "5951b4b1-7522-45ac-9f30-3c1921f5878c")
+	)
+	(no_connect
+		(at 323.85 99.06)
+		(uuid "75ec6043-0929-4528-856d-f528b4811477")
+	)
+	(no_connect
+		(at 323.85 118.11)
+		(uuid "7dc2ca80-9201-431b-896f-82963013d9eb")
+	)
+	(no_connect
+		(at 349.25 118.11)
+		(uuid "80588934-8366-4705-afac-cc5382b58087")
+	)
+	(no_connect
 		(at 176.53 31.75)
 		(uuid "8095c151-20b1-48fd-8909-ed0971a380b3")
+	)
+	(no_connect
+		(at 334.01 101.6)
+		(uuid "83ea868f-9f19-4523-9f8c-de155a72f0cc")
 	)
 	(no_connect
 		(at 176.53 46.99)
 		(uuid "88fe1feb-a605-4ce6-9ec2-04cb0025f09e")
 	)
 	(no_connect
+		(at 308.61 63.5)
+		(uuid "a6a5fbf0-5b5e-4a98-8d9f-3126c167b0ee")
+	)
+	(no_connect
 		(at 176.53 44.45)
 		(uuid "a754451e-e8a6-423e-a0ff-fc5c665e4494")
 	)
 	(no_connect
+		(at 323.85 134.62)
+		(uuid "b6b66ded-30be-49a6-a677-6637f499d9fd")
+	)
+	(no_connect
+		(at 325.12 81.28)
+		(uuid "bcdfb923-5c36-4ce3-8a1b-9d0d36991e93")
+	)
+	(no_connect
+		(at 334.01 96.52)
+		(uuid "c64385e4-1ff0-4648-83ad-115a8ce5ae1e")
+	)
+	(no_connect
+		(at 308.61 58.42)
+		(uuid "c8a5f689-f3fa-4dae-a23a-6b8806938cd0")
+	)
+	(no_connect
+		(at 334.01 120.65)
+		(uuid "ca392119-652b-4da0-a8d6-839f994ec0dd")
+	)
+	(no_connect
 		(at 176.53 41.91)
 		(uuid "d28cd526-9117-4524-8328-76cbb0399130")
+	)
+	(no_connect
+		(at 308.61 137.16)
+		(uuid "d92dc2c5-a7ea-42e5-a43d-170b6c76c483")
+	)
+	(no_connect
+		(at 308.61 115.57)
+		(uuid "ddbd2a65-67c9-4da0-b301-8e3b40130585")
+	)
+	(no_connect
+		(at 323.85 60.96)
+		(uuid "e25657a7-c305-4750-96f5-d0bc98768b01")
+	)
+	(no_connect
+		(at 308.61 101.6)
+		(uuid "eadb1ea8-f722-4b30-b749-b20261351628")
+	)
+	(no_connect
+		(at 309.88 83.82)
+		(uuid "f88cb28a-2b36-4abd-8451-2962147f3c9a")
 	)
 	(bus_entry
 		(at 16.51 29.21)
@@ -15972,7 +16056,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS08")
-		(at 341.63 111.76 0)
+		(at 341.63 118.11 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15983,7 +16067,7 @@
 		(fields_autoplaced yes)
 		(uuid "82ff3a2b-8593-4536-99cd-d8e2978fd652")
 		(property "Reference" "U119"
-			(at 341.6217 102.87 0)
+			(at 341.6217 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15993,7 +16077,7 @@
 			)
 		)
 		(property "Value" "74LS08"
-			(at 341.6217 105.41 0)
+			(at 341.6217 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16003,7 +16087,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 341.63 111.76 0)
+			(at 341.63 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16014,7 +16098,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS08"
-			(at 341.63 111.76 0)
+			(at 341.63 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16025,7 +16109,7 @@
 			)
 		)
 		(property "Description" "Quad And2"
-			(at 341.63 111.76 0)
+			(at 341.63 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18709,7 +18793,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS08")
-		(at 341.63 96.52 0)
+		(at 341.63 99.06 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18720,16 +18804,6 @@
 		(fields_autoplaced yes)
 		(uuid "d37d1033-d78e-4cf0-bbcb-9152e76374fd")
 		(property "Reference" "U119"
-			(at 341.6217 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74LS08"
 			(at 341.6217 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18739,8 +18813,18 @@
 				)
 			)
 		)
+		(property "Value" "74LS08"
+			(at 341.6217 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 341.63 96.52 0)
+			(at 341.63 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18751,7 +18835,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS08"
-			(at 341.63 96.52 0)
+			(at 341.63 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18762,7 +18846,7 @@
 			)
 		)
 		(property "Description" "Quad And2"
-			(at 341.63 96.52 0)
+			(at 341.63 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

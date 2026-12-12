@@ -9155,16 +9155,6 @@
 		)
 		(uuid "6c21a645-6384-44fa-9d9f-02dfa9ca3f0a")
 	)
-	(label ""
-		(at 259.08 20.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6f055300-f24f-41a9-a68c-bae4ff1e746d")
-	)
 	(label "BMD3"
 		(at 88.9 27.94 180)
 		(effects
@@ -11864,7 +11854,7 @@
 		(uuid "0fe5e1ad-ab9e-4fe9-8a62-e46f49552e55")
 	)
 	(hierarchical_label "BD[0..7]"
-		(shape output)
+		(shape input)
 		(at 113.03 119.38 180)
 		(effects
 			(font
@@ -11886,7 +11876,7 @@
 		(uuid "27417a45-2478-4363-b98d-7dfcecf30e61")
 	)
 	(hierarchical_label "BMD[0..7]"
-		(shape output)
+		(shape input)
 		(at 82.55 15.24 180)
 		(effects
 			(font
@@ -11996,7 +11986,7 @@
 		(uuid "b92a1ac0-ac83-4c72-870b-6326e347dc99")
 	)
 	(hierarchical_label "RC[0..4]"
-		(shape output)
+		(shape input)
 		(at 114.3 148.59 180)
 		(effects
 			(font

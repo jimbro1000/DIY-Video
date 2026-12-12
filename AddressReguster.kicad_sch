@@ -5032,12 +5032,6 @@
 		(uuid "3c52615d-ad91-4468-930c-b40f76076ecd")
 	)
 	(junction
-		(at 302.26 170.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "473fd15e-6366-4cf2-a402-2db3748b5fec")
-	)
-	(junction
 		(at 269.24 149.86)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5146,6 +5140,10 @@
 		(uuid "fbe27d3e-0bd7-4f09-8f12-5e6a3fe81ffb")
 	)
 	(no_connect
+		(at 302.26 165.1)
+		(uuid "01e0eed8-def1-4f9b-ba78-af44c3ea25a6")
+	)
+	(no_connect
 		(at 96.52 156.21)
 		(uuid "065be236-834e-4a9a-a083-e4660218160f")
 	)
@@ -5158,6 +5156,10 @@
 		(uuid "0a03241b-210b-432c-9eba-52991e9f442a")
 	)
 	(no_connect
+		(at 302.26 153.67)
+		(uuid "22eba92f-a50f-481e-b94b-84cce834ea09")
+	)
+	(no_connect
 		(at 96.52 91.44)
 		(uuid "2301d655-5aaf-4cc6-a5ab-857ee976da86")
 	)
@@ -5168,6 +5170,10 @@
 	(no_connect
 		(at 181.61 114.3)
 		(uuid "55b1c2cc-0f25-4b08-bffd-acc0b4931859")
+	)
+	(no_connect
+		(at 317.5 138.43)
+		(uuid "6aa9a23c-8597-4862-a55c-5646b7225a78")
 	)
 	(no_connect
 		(at 96.52 146.05)
@@ -5194,12 +5200,20 @@
 		(uuid "c15bddfd-c130-4c2a-ae27-54e7b3c1ca97")
 	)
 	(no_connect
+		(at 302.26 138.43)
+		(uuid "d5816b4d-de19-435a-9786-d2fe0d195a6a")
+	)
+	(no_connect
 		(at 96.52 158.75)
 		(uuid "de580d7e-f914-4e46-8681-c69e6ee21ee9")
 	)
 	(no_connect
 		(at 96.52 163.83)
 		(uuid "f24a35a7-49ca-4f87-8fea-a20c81352d3a")
+	)
+	(no_connect
+		(at 302.26 170.18)
+		(uuid "f6017ccc-8091-409b-93bd-149edf6052c2")
 	)
 	(no_connect
 		(at 181.61 133.35)
@@ -6203,16 +6217,6 @@
 			(type default)
 		)
 		(uuid "dea179e5-2454-43d1-ae43-c3c4456d7afd")
-	)
-	(wire
-		(pts
-			(xy 302.26 165.1) (xy 302.26 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df321fb8-1c78-4807-ae96-df16a8487b67")
 	)
 	(wire
 		(pts
@@ -8358,84 +8362,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 302.26 153.67 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0e7cc90f-4167-4fd6-9728-60d0c87fd9e8")
-		(property "Reference" "#PWR0356"
-			(at 302.26 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 302.26 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 302.26 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 302.26 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3cc85a2-0561-4fe0-8715-929eb8505b60")
-		)
-		(instances
-			(project "DIY-Video"
-				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/2dbadac2-cca2-450a-9e58-4b03ae55b963"
-					(reference "#PWR0356")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "74xx:74LS163")
 		(at 39.37 154.94 0)
 		(unit 1)
@@ -8889,84 +8815,6 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/2dbadac2-cca2-450a-9e58-4b03ae55b963"
 					(reference "#PWR0275")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 302.26 170.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2346be03-c8aa-419a-98e2-3dfd900636e6")
-		(property "Reference" "#PWR0357"
-			(at 302.26 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 302.26 175.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 302.26 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 302.26 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a4c935b2-8413-445a-8765-788963a523b6")
-		)
-		(instances
-			(project "DIY-Video"
-				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/2dbadac2-cca2-450a-9e58-4b03ae55b963"
-					(reference "#PWR0357")
 					(unit 1)
 				)
 			)

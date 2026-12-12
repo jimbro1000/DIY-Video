@@ -508,3 +508,58 @@ J50/J114 are unchanged and still carry `BMPalette0..3`. J17 carries the extra si
 - PCB: update from schematic. New footprints: U155 SOIC-20W, U156/U157 SOIC-14, R12–R22 0402, C80–C82 0603, J16/J17 1×8 2.54 mm.
 - Not fixed (§9.1, outside 8 bpp): `SelPalette0..3` undriven, `BlankRGB` unused, U60 select on `V0`.
 
+
+## 10. Palette select: bitmap vs border (applied 2026-12-12)
+
+`SelPalette0..3` (U62/U63 select and enable inputs) had no driver. They now come from **U158 (74HCT244)** on PaletteMultiplexer, with each half enabled by the source the priority encoder chose.
+
+**Source decode.** U68 (74LS148, FrameTiming) has inverted outputs, so `VSource` = 7 − input number, and U42 turns that into the active-low lines below. With no input active the 148 gives the same code as I0, so V7 (border) is also the idle state.
+
+| V line (U42) | V0 | V1 | V2 | V3 | V4 | V5 | V6 | V7 |
+|---|---|---|---|---|---|---|---|---|
+| Source | VSync | HSync | Blank | External | Sprite | **Bitmap** | Tile | **Border** |
+
+(The FrameTiming note numbers these by U68 input, which is the reverse order.)
+
+| Part | Applied |
+|---|---|
+| U158 half 1 | 1A0..1A3 = `BMPalette0..3`, ~1OE = **V5** |
+| U158 half 2 | 2A0..2A3 = `Border0..3`, ~2OE = **V7** |
+| U158 1Y/2Y | both halves drive `SelPalette0..3` (one-hot enables, so only one half drives at a time) |
+| R23–R26 | 10k pull-downs: `SelPalette` = 0 (palette 0) when neither half is enabled (sync, blank, external, tile, sprite) |
+| J18 (1×4 socket "Border") | `Border0..3` from the backplane (RegisterInterface J65 pins 1–4) |
+| Hierarchy | new `Border[0..3]` hierarchical label on PaletteMux, a matching sheet pin on the root, and a bus to the ControlRegisters `Border[0..3]` pin (was unconnected) |
+| C83 | 10 nF decoupling |
+
+**Timing.** The bitmap index (U30 → U40/U41) and V5 (U154 → U68 → U42) both start from the same 14M edge, about 70–85 ns later, so the border/bitmap switch lands on the right pixel. While U42 changes outputs, both 244 halves can be on for a few ns. The outputs fight briefly, which is harmless for HCT outputs at this duration.
+
+**Open**
+- ~~Palette 0 is selected during sync and blank.~~ Resolved in §11: sync and blank now output the dedicated `RGBBlack` source.
+- In 8bpp mode U62/U63 are disabled by `Mode8`, so the border stays black (§9.3).
+- Tile (V6) and Sprite (V4): add a second 244 on the same `SelPalette` bus when `TPalette`/`SPalette` have drivers.
+- `HCE_RAW` = horizontal term + `~{VCountEnable}` (U115B, ViewPort), so V5 is already off on the top and bottom border rows.
+- Backplane: J18 needs routing to J65 pins 1–4. RegisterInterface doesn't export `Border[0..3]` on the root.
+
+## 11. Dedicated black source for sync and blank (applied 2026-12-12)
+
+U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore output whatever palette was selected (palette 0 through R23–R26), not a known black. U60 is replaced by three **74HC4051** 8:1 analog muxes on PaletteMultiplexer, one per channel:
+
+| Part | Channel | Common (pin 3) |
+|---|---|---|
+| U159 | R | `RGB0` |
+| U160 | G | `RGB1` |
+| U161 | B | `RGB2` |
+
+**Select.** S0..S2 = `VSource0..2`. U42 decodes the same code, so the 4051 channel number equals the V number. ~E is tied low.
+
+| Ch | 0 VSync | 1 HSync | 2 Blank | 3 External | 4 Sprite | 5 Bitmap | 6 Tile | 7 Border |
+|---|---|---|---|---|---|---|---|---|
+| Input | `RGBBlack` | `RGBBlack` | `RGBBlack` | `XRGBn` | `ISourcen` | `ISourcen` | `ISourcen` | `ISourcen` |
+
+**`RGBBlack`** is a dedicated net, tied to GND through **R27 (0R)**. It is separate from palette 0 and from the DAC, so sync and blank give a defined black whatever the palette holds. To set a black or blanking level other than 0 V (for example a pedestal), fit a resistor or divider at R27.
+
+**Other parts.** C84–C86 decouple the muxes. VEE = GND (single supply; signals 0–3.3 V).
+
+**Timing.** The 4051 select-to-output delay is about 20–40 ns at 5 V. The select comes from the same `VSource` lines as U42, so the switch to black lines up with the palette switch to within one pixel (70 ns). An on-resistance of about 70 Ω in series with the DAC node is the same order as the 4053 it replaces.
+
+**Removed.** U61 (74LS21, `BlankRGB`) was redundant with the 4051 and has been deleted: units 1 and 3 on PaletteMultiplexer with their V0–V2 labels and power, and the spare unit 2 with its no-connects on the root. Palette 0 is now free to be any colour. ERC is unchanged at 22 errors (all pre-existing), and the netlist has U60 removed with each channel on the nets shown above. Backup: `.konnect/rollback/pre-blackmux-20261212-142118/`.
