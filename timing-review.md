@@ -576,8 +576,8 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F16 | Video connector sync pins are not connected: J1-7 `/HSync` and J1-9 `/VSync` are single-node nets | Root J1 | Critical — **fixed, §12.5** |
 | F17 | Row start never advances: the address counter is reloaded from `RA` before U100/U101 capture `IBA` as the next row start, and the reload also holds the counter for the whole of every repeated line | BitmapAddressRegister U104, U100/U101, U78–U81 | Critical — **fixed, §12.6** |
 | F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High — **fixed, §12.7** |
-| F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High |
-| F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High |
+| F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High — **fixed, §12.8** |
+| F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High — **fixed, §12.8** |
 | F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) |
 | F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High |
 | F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
@@ -768,3 +768,74 @@ U104A inputs: pin 1 `~{VHold}` (was `~{VSync}`), pin 2 `~{Reset2}`, pin 4 `~{Res
 - **Netlist:** every pin above is on the stated net. `~{RC0}` = U103.2, U106.2, U106.12, U163.6, U104.10; `~{RC01}` = U106.11, U163.9; `~{Reset48}` = U163.13, U104.4; `~{Reset1}` = U105.15, U104.5; `~{VHold}` = U103.10, U104.1.
 - **Gate-level line model (drawn logic):** for RR = 0–3, in both NTSC (window 47–246) and PAL (72–281), the first window line has RC = 0 and `IBA` = 0. Each row lasts 1 / 2 / 4 / 8 lines, every line of a row starts at the same address, and the row start advances by one row of bytes. The PAL window is 210 lines (F24), so its last row is partial at 4 and 8 lines a row.
 - **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F17.
+
+### 12.8 Applied: F19 and F20, host access by cycle stealing (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F19-20261212-164638/`. Two sheets changed: `bitmapMemory.kicad_sch` and `BitmapPixelCounter.kicad_sch`. Both were moved from A4 to A3 to make room. Nothing on them moved; the new parts sit in the added space on the right.
+
+**Scheme.** The RAM is shared one 14M clock at a time. A host request is synchronised to `14M` and given one free clock (a "slot"). A clock is free when the 14M edge that ends it does not load U30. U30 only samples the RAM at those edges, so the display never sees a host cycle and there is no snow. The host address and data are presented only during the slot. Read data is latched and held for the host until the end of its access.
+
+**Look-ahead (BitmapPixelCounter).** The slot is registered, so it has to be decided one clock ahead. That means knowing, before edge n, whether edge n+1 is a load edge.
+
+| Part | Function |
+|---|---|
+| U170 74F163 (new) | Lead counter. CP = `14M`, CEP = CET = `~MR` = +5V, `~PE` = `CountEnable`, D = 0001. Loads 1 while U26 is held at 0, then counts with it, so U170 = U26 + 1 at all times |
+| U171A/B 74F08 (new) | `L01` = LQ0·LQ1, `L012` = L01·LQ2 |
+| U27 half b (was spare) | I0b–I3b = LQ0 / `L01` / `L012` / LTC, selected by CPP like half a. OEb = GND. Zb = `NextPix`, the PIXEN that U26 will have after the next edge. U27 changed to 74F253 for speed |
+| U171C | `NextPixCE` = `NextPix`·`CountEnable` (no pixel edge when the counter is held) |
+| U172A 74F02 (new) | `FetchPre` = NOR(`~{BitmapRead}`, `LoadEnable`): fetch window open, load window not yet. That covers the last free-load of U30 before the window (BLANKLD), which holds the first byte |
+| U172B | `NextFree` (global) = NOR(`NextPixCE`, `FetchPre`) |
+| U171D, U172C/D | Spare, inputs to GND |
+
+`LastPix` is ignored, so every pixel edge is treated as a load. At 8 bpp that is exact; at 1/2/4 bpp it gives up some free clocks and costs nothing else. Outside the fetch window every clock is free.
+
+**Arbiter (BitmapMemory).**
+
+| Part | Function |
+|---|---|
+| U175A/B 74F32 (new) | `~{HRd}` = `~{ExtRead}` + `DevSel0`, `~{HWr}` = `~{ExtWrite}` + `DevSel0`. This is the memory select of F19: only strobes with DevSel0 (U107 O1, active low) reach the RAM |
+| U137C (was spare) | `~{HReq}` = `~{HRd}`·`~{HWr}` |
+| U173 74F175 (new), CP = `14M` | Q0: first sync stage. ~Q1 = `HReqS2` (request, second stage). Q2/~Q2 = `HSlot`/`~{HSlot}`. Q3/~Q3 = `HDone`/`~{HDone}` |
+| U177A 74F21 (new) | D2 = `HReqS2`·`~{HSlot}`·`~{HDone}`·`NextFree` |
+| U176C 74F32 (new) + U137D | D3 = `HReqS2`·(`HSlot` + `HDone`): set after the slot, held until the strobe ends, so each access gets exactly one slot |
+| U175C/D | `~{SlotRd}` = `~{HSlot}` + `~{HRd}`, `~{SlotWr}` = `~{HSlot}` + `~{HWr}` |
+| U176A | `~{DispEn}` = `~{BitmapRead}` + `HSlot` |
+| U176B | `~{WE}` = `~{SlotWr}` + `14M`: low in the second half of a write slot only |
+| U178 74LS377 (new) | Read latch. D = RAM data bus, CP = `14M`, `~E` = `~{SlotRd}`. Outputs `RD0`–`RD7` |
+| U177B, U176D | Spare, inputs to GND |
+
+**Rewired enables.**
+
+| Pin(s) | Was | Now |
+|---|---|---|
+| U72/U73 OEa/OEb (host address) | `~{ExtAdd}` | `~{HSlot}` |
+| U74/U75 OEa/OEb (display address) | `~{BitmapRead}` | `~{DispEn}` |
+| U71 `~OE` via U137B | `~{ExtRead}`·`~{BitmapRead}` | `~{DispEn}`·`~{SlotRd}` (off during write slots) |
+| U71 `~WE` | `~{ExtWrite}` | `~{WE}` |
+| U77 pin 1 / pin 19 (host → RAM data) | `~{ExtAdd}` / `~{ExtWrite}` | `~{SlotWr}` / `~{SlotWr}` (F20) |
+| U82 inputs | RAM data `D0`–`D7` | latch `RD0`–`RD7` |
+| U82 pin 1 / pin 19 (RAM → host data) | `~{ExtAdd}` / `~{ExtRead}` | `~{HRd}` / `~{HRd}` (F20) |
+
+`~{ExtAdd}` is no longer used on this sheet. J59-2 still carries it, because ControlRegisters U83 uses it. `~{IntMem}` (U83C) is still unused and could now be removed. Values changed: U72–U75 to 74F244, and U70 to 74F245.
+
+**Timing (worst case, data sheet maximums).**
+- **Look-ahead to slot register:** U170 CP→Q 9 + two F08 stages 13 + F253 9 + F08 7 + F02 7 + F21 7 + F175 setup 3 ≈ 55 ns, against 70.
+- **Display address back after a slot:** F175 9 + F32 6 + F244 enable 8 + RAM 12 + F245 7 + U30 (LS377) setup 20 ≈ 62 ns, against 70. That is why U70 and U72–U75 are F parts. U30 as a 74F377 would add margin.
+- **Host read:** F175 9 + F244 8 + RAM 12 + LS377 setup 20 ≈ 49 ns; RAM `~OE` path (F32 + LS08 20 + 6) ≈ 41 ns.
+- **Host write:** the address is valid about 17 ns into the slot and `~WE` falls at mid-slot (35 ns). U77 (LS244, 30 ns enable) has data valid by about 40 ns, ahead of the `~WE` rise at 70 ns.
+  - **Hold:** `~WE` rises at the 14M edge through one F32 gate (≤ 6 ns). The display address only replaces the host address after F175 + F32 + F244 enable (≥ about 8 ns minimum). The IS61C256 needs 0 ns address hold. The margin is a few nanoseconds, so keep the 14M trace to U176 short.
+
+**Cycle model (`arb19.py`).** The model runs the display load sequence (U26/U28 counts, PIXEN, LastPix, BLANKLD, the fetch/load/count windows at X 36/38/40–356/358/360) against the arbiter equations above. It covers every CPP and BPP and every request phase across a line. An 8-clock strobe stands for E high at 0.89 MHz.
+- **Snow:** the only U30 capture that falls in a slot is the BLANKLD at the end of X = 36, the first clock of the fetch window, which the protected BLANKLD at X = 37 overwrites. So no displayed byte is ever disturbed.
+- **Latency, from strobe to read data latched:** 4 clocks typically (2 for sync, 1 for the decision, 1 for the slot). The worst case is 6 clocks (≈ 420 ns), when a request arrives just as the fetch window opens at CPP 0. Add the latch and U82 (≈ 50 ns): data reaches the host about 470 ns after the strobe starts.
+- **Exactly one slot per access** in every case.
+
+**Limits and assumptions.**
+- **Strobe timing:** the strobes are assumed to stay low for the whole host access, with address and write data stable while they are low. The incomplete Interface0 sheet implies this but does not yet guarantee it. If the strobe starts at E rise, there is about 90 ns to spare before E falls at 0.89 MHz.
+- **Fast mode:** the 1.78 MHz fast mode (E high 280 ns) cannot be served.
+- **Connector pins:** `NextFree` and `DevSel0` reach this board as global labels. On a split-board build they need connector pins; J59-1 and J59-8 are free.
+
+**Checks.**
+- **Netlist:** every new and rewired pin is on the stated net. U177.6 → U173.12 is wired directly.
+- **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F18.
+- **Render:** both sheets checked.
