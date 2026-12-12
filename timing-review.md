@@ -579,7 +579,7 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High — **fixed, §12.8** |
 | F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High — **fixed, §12.8** |
 | F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) — **fixed, §12.9** |
-| F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High |
+| F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High — **fixed, §12.10** |
 | F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
 | F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium |
 | F24 | PAL vertical window is 210 lines (72–282), not 200. At 8 bpp / CPP 0 that is 33,600 bytes, so the bottom 5 rows wrap to the start of RAM | ViewPort U16 | Medium |
@@ -886,3 +886,34 @@ Backup of every sheet and the project file: `.konnect/rollback/pre-F21-20261212-
 - **Netlist:** U179 and U180 are on the nets above. U62/U63 take only `SelPaletteR*` and U159–U161 only `VSourceR*`. U158, R23–R26 and U42 stay on the raw nets.
 - **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F19.
 - **Render:** checked. The §10 note on the sheet was moved 12.7 mm left to clear U179's labels.
+
+### 12.10 Applied: F22, page register bits (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F22-20261212-172127/`. Changed sheets: `controlRegisters.kicad_sch` (ControlRegisters) and `RegisterIO.kicad_sch` (RegisterInterface).
+
+**Cause.** The register latches (U84/U85 and the others, U67, U93/U94/U98/U135) are drawn on ControlRegisters as the plug-in module and are `on_board no`. On the main board, the Reg0 bits arrive at J63 on RegisterInterface. Both sheets used local labels, so J63 and the on-board page logic (U76C/D, U90, U25A/B) were on separate nets. The LS inputs floated high: `PageSize` = 11 and `Page13` = `Page14` = 1.
+
+**Page bits.** The 18 local labels `PageSize0/1` and `PagedA13/14` are now global labels: 14 on ControlRegisters and 4 at J63.
+
+| Net | Pins |
+|---|---|
+| `PageSize0` | J63.1, U76.5, U90.4 |
+| `PageSize1` | J63.2, U76.9, U90.12 |
+| `PagedA13` | J63.3, U90.5 |
+| `PagedA14` | J63.4, U90.13 |
+
+So `Page13` = (`~PageSize0`·A13) + (`PageSize0`·`PagedA13`), and `Page14` likewise, as the sheet's page-size note specifies. The shapes are input at U76/U90, output at the module's U84 and passive at the connectors.
+
+**Register-5 strobes.**
+- **Module gates:** `~{SelectRegister5}`, `~{ClkExtRead}` and `~{ClkExtWrite}` reached the board through U25C/D. These gates belong to the module drawing, but they had borrowed the on-board U25, so U25 pins 9, 10, 12 and 13 had no driver on the board. Those two gates are now U181C/D (74LS32, `on_board no`, like U93/U94/U98/U135). U181A/B are spare with inputs to GND, and U181E is powered.
+- **On-board spares:** U25C/D are spare: inputs to GND, outputs unconnected.
+
+**Limits.**
+- **No module fitted (added after the fix):** R30–R33 (10k to GND, on ControlRegisters) pull `PageSize0/1` and `PagedA13/14` low. With no Reg0 module the page size defaults to 00 (8 KB, pass-through), not the invalid 11. A 10k resistor cannot hold an LS input low (0.4 mA × 10k ≈ 4 V), so U76 changed from 74LS04 to 74HCT04 and U90 from 74LS08 to 74HCT08. HCT inputs accept the TTL levels of the module's LS374, and their outputs drive the same LS loads (U25, U83D). The spare U76B/E/F inputs, which had no-connect flags, now go to GND, because CMOS inputs must not float.
+- **Strobes to the modules:** `~{RegBank0..7}` (U91) and `~{ClkExtRead}`/`~{ClkExtWrite}` (U98A/B, off-board) still connect to nothing on the main board. J63–J70 carry only the eight data bits of each register, so the strobes have no path to the modules. That concerns the module interface, not F22.
+
+**Checks.**
+- **Netlist:** the nets above are as listed. U25 pins 9, 10, 12 and 13 are on GND. U181 is off-board and not in the netlist.
+- **ERC:** 22 errors, unchanged and all pre-existing. 320 items in total, down from 324: four `isolated_pin_label` warnings are gone. The pull-downs added nothing.
+- **Pull-downs:** R30–R33 pin 1 are on `PageSize0`, `PageSize1`, `PagedA13` and `PagedA14`, and pin 2 is on GND. U76 pins 3, 11 and 13 are on GND.
+- **Render:** checked. The red F22 note is below the module gate grid.

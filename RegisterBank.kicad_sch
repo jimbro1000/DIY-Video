@@ -4899,7 +4899,7 @@
 				)
 			)
 		)
-		(property "Value" "74LS04"
+		(property "Value" "74HCT04"
 			(at 120.65 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
