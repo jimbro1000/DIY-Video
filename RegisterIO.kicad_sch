@@ -11340,7 +11340,7 @@
 			)
 		)
 	)
-	(global_label "~{HLoad}"
+	(global_label "~{HBlank}"
 		(shape input)
 		(at 30.48 91.44 180)
 		(fields_autoplaced yes)

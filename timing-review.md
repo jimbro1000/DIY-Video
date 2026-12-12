@@ -574,8 +574,8 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 |---|---|---|---|
 | F15 | X/Y position counters are ripple-clocked from TC, but their clear is synchronous: only U1/U4 reset, and the upper stages step one count early | PositionCounters U1–U6 | Critical — **fixed, §12.4** |
 | F16 | Video connector sync pins are not connected: J1-7 `/HSync` and J1-9 `/VSync` are single-node nets | Root J1 | Critical — **fixed, §12.5** |
-| F17 | Row start never advances: the address counter is reloaded from `RA` before U100/U101 capture `IBA` as the next row start, and the reload also holds the counter for the whole of every repeated line | BitmapAddressRegister U104, U100/U101, U78–U81 | Critical |
-| F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High |
+| F17 | Row start never advances: the address counter is reloaded from `RA` before U100/U101 capture `IBA` as the next row start, and the reload also holds the counter for the whole of every repeated line | BitmapAddressRegister U104, U100/U101, U78–U81 | Critical — **fixed, §12.6** |
+| F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High — **fixed, §12.7** |
 | F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High |
 | F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High |
 | F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) |
@@ -706,3 +706,65 @@ Backup of every sheet and the project file: `.konnect/rollback/pre-F16-20261212-
 **Checks.**
 - **Netlist:** `~{HSync}` and `~{VSync}` now each include a U162 input. J1-7 is `R28–J1` and J1-9 is `R29–J1`. The old single-node `/HSync` and `/VSync` nets are gone.
 - **ERC:** 22 errors, unchanged and all pre-existing; 325 items in total, down from 327 because the two dangling J1 labels are gone.
+
+### 12.6 Applied: F17 (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F17-20261212-154143/`. Changed: `AddressReguster.kicad_sch` (BitmapAddressRegister) and one label on `RegisterIO.kicad_sch`.
+
+| Part / net | Before | After |
+|---|---|---|
+| U78–U81 `~PE` | `Reload` = `~{HSync}`·`~{RC0}`·`~{RC1}`·`~{RC2}` (U104B) | **`~{HSync}`**: `RA` is loaded on every line, during HSync only |
+| U104B (74LS21) | drives `Reload` | output no-connect, inputs left as drawn; free for F18 |
+| U100/U101 CP | `~{RRMR}` (rising at the end of HSync, after the reload) | **`RowCap`** |
+| U163A 74LS02 (SOIC-14), new | — | `RowCap` = NOR(`~{HBlank}`, `~{RRMR}`) = HBlank · last row |
+| U163B–D | — | spare, inputs to GND, outputs no-connect |
+| J62-1 / J73-1 | `~{HLoad}` (no driver, unused since §8) | **`~{HBlank}`**, so the board receives HBlank from the root latch (U66) |
+
+**Sequence on each line.**
+1. **Window (X ≈ 36–360):** the address counter counts from `RA` with `LOADEN`.
+2. **X = 804:** `~{HBlank}` falls. On the last line of a row (`~{RRMR}` low), `RowCap` rises and U100/U101 capture `IBA`, which is the address after the row's last byte and so the next row's start. On other lines `RowCap` stays low and `RA` is unchanged.
+3. **X = 820–872 (HSync):** `~PE` is low, so the counters load `RA` on each 14M edge. That is the old start for a repeated line and the new start after a last line.
+4. **X = 872:** U102 counts, or clears on the last line (unchanged).
+
+`LOADEN` is idle from the end of the window to X = 804, so `IBA` is stable at the capture. `RA` is settled about 16 clocks before the HSync load.
+
+**VSync.** `~{RRMR}` is low during VSync, so `RowCap` fires on every VSync line while U78–U81 are held clear by `~{VSync}`. That captures `RA` = 0, and the first line after VSync loads 0.
+
+**Harmless extra edge.** When `~{RRMR}` falls at X = 872 (entering a row's last line) while `~{HBlank}` is still low, `RowCap` rises once more. `IBA` equals `RA` at that point, so it captures the same value.
+
+**Checks.**
+- **Netlist:** U78–U81 pin 9 are on `~{HSync}`. `RowCap` = U163.1, U100.11, U101.11. `~{RRMR}` = U104.6, U102.1, U163.3, J61.1. `~{HBlank}` now includes J62.1, J73.1 and U163.2, and `~{HLoad}` is gone.
+- **Line model:** with 40 bytes a row, the row start advances by 40 each row for 1, 2, 3 and 5 lines a row (the current F18 decode). Every repeated line restarts at the same address.
+- **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, down from 325.
+
+**New observation (for F18), fixed in §12.7.** U102 is cleared only during VSync (Y 0–4). The window opens at Y 47 (NTSC), 42 lines later, so the row counter's phase at the first visible line is 42 mod (lines a row). With 4 or 8 lines a row (after F18), the first row would be 2 lines short. With text mode, the first character row would start at font row 2. The fix is to hold U102 clear until the vertical window opens, not just during VSync (e.g. drive U104A pin 1 from the vertical window enable instead of `~{VSync}`). That would also make `RA` capture 0 for every line above the window. Not changed here.
+
+### 12.7 Applied: F18 and first-row alignment (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F18-20261212-162550/`. Only `AddressReguster.kicad_sch` (BitmapAddressRegister) changed. No new packages: every gate below was already on the board as a spare.
+
+**Row-end decode.** A row now ends at RC = 0 / 1 / 3 / 7 for RR = 0 / 1 / 2 / 3, giving 1 / 2 / 4 / 8 lines a row. All terms are active-low into U104A, so `~{RRMR}` goes low (end of row, U102 clears) when any of them is low.
+
+| Term | Gates | Low (end of row) when |
+|---|---|---|
+| `~{Reset1}` | U105 O0 (was no-connect) | RR = 0 (every line) |
+| `~{Reset2}` | U106A = O1 + `~{RC0}` (unchanged) | RR = 1 and RC = 1 |
+| `~{Reset48}` | U163D = NOR(Reset4, Reset8) | either of the two below |
+| Reset4 (active high) | U163B = NOR(U106B, `~{RC0}`), with U106B = O2 + `~{RC1}` | RR = 2 and RC = 3 |
+| Reset8 (active high) | U163C = NOR(U106C, `~{RC01}`), with U106C = O3 + `~{RC2}` and U106D: `~{RC01}` = `~{RC0}` + `~{RC1}` | RR = 3 and RC = 7 |
+| `~{VHold}` | U103E = NOT `~{VCountEnable}` | outside the vertical window |
+
+U104A inputs: pin 1 `~{VHold}` (was `~{VSync}`), pin 2 `~{Reset2}`, pin 4 `~{Reset48}` (was `~{Reset4}`), pin 5 `~{Reset1}` (was `~{Reset8}`). U106B/U106C outputs are renamed `~{Reset4a}`/`~{Reset8a}`. U106D and U103E were drawn off the page with no-connect flags; they are now on the sheet in use. U163B–D were the F17 spares that had their inputs tied to GND.
+
+**First-row alignment.** `~{VHold}` keeps U102 clear on every line outside the vertical window, not just during VSync. `~{VCountEnable}` changes at the start of a line, when Y changes. So on the last line above the window it is still high at X = 872, U102 clears, and the first window line starts at RC = 0. This works for NTSC (window Y 47) and PAL (Y 72) alike. The same hold keeps `RowCap` firing on every line above the window, so `RA` stays at the address left by VSync (0), on the assumption that `LOADEN` is idle outside the window (it is gated through `~{VCountEnable}`, §10). `~{VSync}` is no longer needed in this term, because VSync lies outside the window. It still clears U78–U81.
+
+**Timing.** The decode only has to settle between U102 changing (X = 872, end of HSync) and its use at X = 804 on the next line (`RowCap`) and X = 872 (U102 synchronous clear). The longest path, U102 → U103 → U106D → U163C → U163D → U104A, is about 80 ns against roughly 60 µs.
+
+**Text mode.** With RR = 3, RC0–2 run 0–7 on every character row, starting at 0 on the first line of the window. So the font ROM row address is correct from the top.
+
+**Also fixed.** J62-4 still had a no-connect flag from before §8 moved `LOADEN` onto it. The flag was removed (ERC `no_connect_connected` warning).
+
+**Checks.**
+- **Netlist:** every pin above is on the stated net. `~{RC0}` = U103.2, U106.2, U106.12, U163.6, U104.10; `~{RC01}` = U106.11, U163.9; `~{Reset48}` = U163.13, U104.4; `~{Reset1}` = U105.15, U104.5; `~{VHold}` = U103.10, U104.1.
+- **Gate-level line model (drawn logic):** for RR = 0–3, in both NTSC (window 47–246) and PAL (72–281), the first window line has RC = 0 and `IBA` = 0. Each row lasts 1 / 2 / 4 / 8 lines, every line of a row starts at the same address, and the row start advances by one row of bytes. The PAL window is 210 lines (F24), so its last row is partial at 4 and 8 lines a row.
+- **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F17.
