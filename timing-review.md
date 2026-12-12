@@ -369,3 +369,142 @@ Everything is clocked by `14M`; the old ripple clocks now act only as enables.
 Not verified:
 - No HDL re-simulation has been run against the edited netlist.
 - The sheets have not been checked visually in eeschema for overlaps. New parts sit in empty areas, but text notes may sit near existing graphics.
+
+## 9. 8 bpp: load timing and 8-bit direct colour output (applied)
+
+*Review of 2026-12-12 against the working tree. Applied the same day: see §9.6 for what was actually placed, which differs from 9.2/9.3 in a few details (new connectors instead of widened J50/J114).*
+
+### 9.1 Faults found
+
+| # | Fault | Where | Modes affected |
+|---|---|---|---|
+| F12 | First byte of the line gets only 1 clock (70 ns) to arrive from RAM, against a ~113 ns read path | `Prime` (U151B) fires on the first count-window clock, and at 8 bpp / CPP 0 the first `LDS` comes on the very next clock | 8 bpp, CPP 0 |
+| F13 | One address increment too many per line: the `LDS` on the window-close clock also advances the address. U100/U101 capture the counter as the next row start, so every row starts one byte late (diagonal shear). **This is an error in the §8 option B changes.** | U153A `LOADEN` | All |
+| F14 | No 8 bpp output: U40/U41 I3a/I3b are tied to GND, U32 `Pattern3` is unconnected, and the colour path is only 4 bits wide | BitmapPixelData, J50/J114, PaletteMultiplexer | 8 bpp |
+
+A cycle-level model of the §8 path (all 16 BPP/CPP combinations) showed F12 as two clocks with unsettled data at 8 bpp / CPP 0, and F13 as *bytes + 1* increments per line in every mode. With the 9.2 changes, every mode gives the right byte and pixel index on every clock and exactly one increment per byte. The exception is 1 bpp / CPP 3, which has 2.5 bytes per line and can't be correct with any wiring.
+
+Found while tracing the colour output, outside 8 bpp:
+- `SelPalette0..3` (U62/U63 select inputs) have **no driver**. `BMPalette0..3` reach J114 but go no further.
+- U62/U63 74LS138 outputs are active-low, but CD4066 controls are active-high. So 15 of the 16 palette switches are on at once. LS output high (2.7 V min) is also below the CD4066 V_IH at V_DD = 5 V (3.5 V).
+- `BlankRGB` (U61) drives nothing.
+- U60 (4053) selects `XRGB` on `V0`, which is VSync. `V3` (External) looks like the intended select.
+
+### 9.2 Load timing changes (F12, F13), BitmapPixelCounter sheet
+
+| Part | Change |
+|---|---|
+| U128 spare inverter (pins 5/6) | `LoadEnable` = NOT `~{HLoadEnable}` |
+| U152A D | `CountEnable` → `LoadEnable` (`~{CEd}` becomes the load window delayed one clock) |
+| U151B | `Prime` = `LoadEnable` · `~{CEd}`: the first clock of the load window, 2 clocks before the count window |
+| U151C (spare) | `LDSg` = `LDS` · `LoadEnable` |
+| U153A | `LOADEN` = `LDSg` + `Prime` |
+| U151D (spare) | `BLANKLD` = `~{HLoadEnable}` · `~{HCountEnable}` |
+| U153B pin 5 | `~{HCountEnable}` → `BLANKLD`: U30 stops loading on its own before the prime, and doesn't start again until the count window has closed |
+| J46 and backplane | Carry `~{HLoadEnable}` to this board (it only reaches J7/J93 today). J46 pin 3 is a duplicate GND and could carry it. |
+
+### 9.3 8-bit direct colour (F14)
+
+**Format.** RRRGGGBB: `D7..D5` = red, `D4..D2` = green, `D1..D0` = blue. At CPP 0 the window gives 160 pixels × 200 lines = 32,000 bytes, which fits the 32 KB RAM.
+
+**Approach.** Widen the palette interconnect to 8 bits and build a resistor DAC on the PaletteMultiplexer board. In 8 bpp mode the DAC drives `ISource0..2` directly (the nodes between the palette switches and U60), and the palette switches are all held off. Outside 8 bpp mode the DAC is fully tri-stated, so it puts no load on the palette levels.
+
+**BitmapPixelData board**
+
+| Part | Change |
+|---|---|
+| U40 I3a / I3b | `D0` / `D1` (were GND) |
+| U41 I3a / I3b | `D2` / `D3` (were GND) |
+| New nets `BMPalette4..7` | = `D4..D7` straight from U30 |
+| U136 spare inverter | `Mode8` = NOT `Pattern3` (U32 O3). `Pattern3` itself is used as `~{Mode8}`. |
+| J50 | 4 → 12 pins: `BMPalette0..7`, `Mode8`, `~{Mode8}`, `14M`, GND |
+
+**PaletteMultiplexer board**
+
+| Part | Change |
+|---|---|
+| J114 | 4 → 12 pins, matching J50 |
+| J115 pin 4 (spare) | `~{HCountEnable}` (available on the FrameTiming side at J14-5) |
+| New 74ACT574 (output register) | D = `BMPalette0..7`, CP = `14M`, `~OE` = `~{DirectEn}` |
+| New 74ACT74 (unit A) | D = `~{HCountEnable}`, CP = `14M`, `~S` = `Mode8`, `~R` = +5V, Q = `~{DirectEn}`. The DAC is enabled only inside the bitmap window, delayed by the same clock as the data. `~S` holds it off outside 8 bpp. |
+| New 74ACT125 (3 gates) | Inputs GND, `~OE` = `~{Mode8}`. Each drives one channel's scale resistor low in 8 bpp mode only. |
+| DAC, red and green (each) | 499 Ω (MSB), 1.00 kΩ, 2.00 kΩ (LSB) from the 574 outputs, plus 560 Ω to the 125 output, all joined at `ISource0` (R) / `ISource1` (G) |
+| DAC, blue | 499 Ω (MSB), 1.00 kΩ (LSB), plus 649 Ω to the 125 output, joined at `ISource2` |
+| U62, U63 | 74LS138 → **74HCT238** (same pinout, active-high outputs, CMOS levels into the CD4066s). U62 E1 (pin 4) and U63 E2 (pin 5): GND → `Mode8`, so every palette switch is off in 8 bpp mode. |
+
+**DAC levels** (unloaded, as for the existing unterminated output): red/green 0–3.31 V in 8 steps of 0.47 V; blue 0, 1.10, 2.21, 3.31 V. Full scale matches the 3.3 V top palette level. Source impedance is about 190 Ω (R/G) and 220 Ω (B), before U60.
+
+**Black outside the window.** In 8 bpp mode the 574 is off outside the bitmap window, but the 125 legs stay on, so each `ISource` node is pulled to 0 V through its scale resistor. The border and blanking are black in 8 bpp mode. The palette (and its border colour) isn't used in this mode, which avoids a slow CD4066 handover fighting the DAC at the window edges.
+
+### 9.4 Output timing at 8 bpp / CPP 0 (pixel = 2 clocks = 140 ns)
+
+| Path | Approx. worst case | Budget |
+|---|---|---|
+| U30 CP→Q (27) + U40/U41 data→Z (25) + 574 setup (3) | ≈ 55 ns | 69.8 ns ✓ |
+| `D4..D7`: U30 CP→Q + 574 setup | ≈ 30 ns | 69.8 ns ✓ |
+| U154 CP→Q (30) + 74ACT74 setup (3), for `~{DirectEn}` | ≈ 33 ns | 69.8 ns ✓ |
+| After the clock edge: 574 CP→Q ≈ 8 ns vs 74 CP→Q + 574 OE ≈ 16 ns | ~8 ns skew at the window edges | — |
+
+Data and enable go through registers on the same `14M` edge, so the window edges and pixel edges line up. The whole 8 bpp image comes out one `14M` clock (70 ns) later than the palette modes, with the window shifted by the same amount. The ACT family is chosen for its fast, matched delays and its rail-to-rail outputs, which the DAC accuracy depends on. ACT inputs take LS levels.
+
+### 9.5 Not verified
+
+- Delay figures are typical datasheet maxima from memory. Check them against the chosen vendors.
+- DAC levels assume a high-impedance load after U60. A 75 Ω terminated monitor input needs a buffer, as the existing palette outputs do.
+- RAM-to-`BD` bit order was not checked. Any fixed permutation only changes which bits are R, G and B.
+- No HDL re-simulation. The cycle model is at the scratchpad path given in the session, not in the repo.
+
+### 9.6 Applied changes
+
+Backup of every sheet, the project file and the symbol library taken before editing: `.konnect/rollback/pre-8bpp-20261212-094857/`.
+
+**BitmapPixelCounter** (paper A4 → A3 to make room)
+
+| Part | Applied |
+|---|---|
+| U128 pins 5/6 | no-connects removed: in `~{HLoadEnable}`, out `LoadEnable` |
+| U152A D | `LoadEnable` |
+| U151B | `Prime` = `LoadEnable` · `~{CEd}` |
+| U151C (new unit) | `LDSg` = `LDS` · `LoadEnable` |
+| U151D (new unit) | `BLANKLD` = `~{HLoadEnable}` · `~{HCountEnable}` |
+| U153A | `LOADEN` = `LDSg` + `Prime` |
+| U153B pin 5 | `BLANKLD` |
+| J46 pin 3 | GND → `~{HLoadEnable}` |
+| Notes | 8BPP note added; option-B note updated (U151 C/D no longer spare) |
+
+**RegisterIO**: J104 pin 3 GND → `~{HLoadEnable}` (backplane side of J46-3).
+
+**BitmapPixelData** (paper A4 → A3)
+
+| Part | Applied |
+|---|---|
+| U40 I3a / I3b, U41 I3a / I3b | `D0`, `D1`, `D2`, `D3` (were GND). Ea/Eb re-grounded with their own GND symbols. |
+| U136C | `Mode8` = NOT `Pattern3` |
+| **J17** (new, 1×8 header "DirectColour") | 1–4 `BMPalette4..7` (= `D4..D7`), 5 `Mode8`, 6 `~{Mode8}` (= `Pattern3`), 7 `14M`, 8 GND |
+
+J50/J114 are unchanged and still carry `BMPalette0..3`. J17 carries the extra signals instead of widening J50, so the existing connector footprint stays as it is.
+
+**PaletteMultiplexer** (already changed to A3)
+
+| Ref | Part | Connections |
+|---|---|---|
+| J16 | 1×8 socket, mates J17 | same pinout as J17 |
+| U155 | 74ACT574 | D0..D7 = `BMPalette0..7`, CP = `14M`, ~OE = `~{DirectEn}`, Q0..Q7 = `DQ0..DQ7` |
+| U156A | 74ACT74 | D = `~{HCountEnable}`, C = `14M`, ~S = `Mode8`, ~R = +5V, Q = `~{DirectEn}`, ~Q n/c |
+| U156B | 74ACT74 (spare) | D, C = GND; ~S, ~R = +5V; Q, ~Q n/c |
+| U157A/B/C | 74ACT125 | A = GND, ~OE = `~{Mode8}`, Y = `RS0` / `RS1` / `RS2` |
+| U157D | 74ACT125 (spare) | A = GND, ~OE = +5V, Y n/c |
+| R21, R22, R12, R13 | 499, 1k, 2k, 560 | `DQ7`, `DQ6`, `DQ5`, `RS0` → `ISource0` (red) |
+| R14, R15, R16, R17 | 499, 1k, 2k, 560 | `DQ4`, `DQ3`, `DQ2`, `RS1` → `ISource1` (green) |
+| R18, R19, R20 | 499, 1k, 649 | `DQ1`, `DQ0`, `RS2` → `ISource2` (blue) |
+| C80–C82 | 10 nF | decoupling for U155–U157 |
+| U62, U63 | value → **74HCT238** | U62 E1 (pin 4) and U63 E2 (pin 5): GND → `Mode8`. The symbol is still the 74LS138 graphic (identical pinout). |
+| J115 pin 4 | no-connect removed | `~{HCountEnable}` |
+
+**Verification.** Netlist re-exported with kicad-cli 10 and every pin of the parts above checked against the tables. ERC on the root: 278 errors / 377 warnings (was 308 / 376 after §8). The new warnings are expected: five "two labels on one net" warnings at J17, where the global names (`BMPalette4..7`, `~{Mode8}`) deliberately sit on the local `D4..D7` / `Pattern3` nets. No new errors on the changed parts. The overlap check finds only existing power symbols sitting on pin ends.
+
+**Still to do on hardware / other boards**
+- Backplane: J17 ↔ J16 have no mating path yet (8 new signals between the PixelData and PaletteMux boards). J115 pin 4 needs `~{HCountEnable}` routed to it. J46-3 / J104-3 changed from GND to `~{HLoadEnable}`. Any backplane ground that relied on those pins must be checked.
+- PCB: update from schematic. New footprints: U155 SOIC-20W, U156/U157 SOIC-14, R12–R22 0402, C80–C82 0603, J16/J17 1×8 2.54 mm.
+- Not fixed (§9.1, outside 8 bpp): `SelPalette0..3` undriven, `BlankRGB` unused, U60 select on `V0`.
+

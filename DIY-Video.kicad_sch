@@ -2970,12 +2970,6 @@
 		(uuid "373d023c-1be2-48e8-9215-d92953dca037")
 	)
 	(junction
-		(at 85.09 102.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3e7ff84e-2578-4a9f-a103-4561fcab5f2a")
-	)
-	(junction
 		(at 237.49 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3004,12 +2998,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8972aef3-4696-470b-8c17-5a5bcc08ea69")
-	)
-	(junction
-		(at 82.55 100.33)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "93cf9991-c3b1-427a-8c18-cbf8b4ea7360")
 	)
 	(junction
 		(at 237.49 35.56)
@@ -3168,16 +3156,6 @@
 			(type default)
 		)
 		(uuid "11942086-1cf3-4c22-92af-e36d79e471ca")
-	)
-	(bus
-		(pts
-			(xy 85.09 81.28) (xy 80.01 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11eb6f21-ab7a-47ac-815b-4f777aca5f1c")
 	)
 	(bus
 		(pts
@@ -3398,16 +3376,6 @@
 			(type default)
 		)
 		(uuid "4d373d9d-695a-4c0d-948e-bc747949562f")
-	)
-	(bus
-		(pts
-			(xy 85.09 81.28) (xy 85.09 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5025f644-c299-4498-977d-1d78e99659aa")
 	)
 	(bus
 		(pts
@@ -3831,16 +3799,6 @@
 	)
 	(bus
 		(pts
-			(xy 80.01 87.63) (xy 82.55 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8215c28-f7c6-4cd5-96bc-f60df85af1c2")
-	)
-	(bus
-		(pts
 			(xy 118.11 85.09) (xy 138.43 85.09)
 		)
 		(stroke
@@ -3878,16 +3836,6 @@
 			(type default)
 		)
 		(uuid "feff35d1-3e4a-4971-93f5-b30c80ef821b")
-	)
-	(bus
-		(pts
-			(xy 82.55 87.63) (xy 82.55 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff7d609e-dd9c-4cf0-a526-a76868138056")
 	)
 	(wire
 		(pts
@@ -5403,72 +5351,6 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678"
 					(page "10")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 57.15 76.2)
-		(size 22.86 19.05)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "ea58d469-cf1f-4bb0-82ac-67bd50353b02")
-		(property "Sheetname" "BitmapDataCounter"
-			(at 57.15 75.4884 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "BitmapDataCounter.kicad_sch"
-			(at 57.15 95.8346 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "BPP[0..1]" input
-			(at 80.01 81.28 0)
-			(uuid "e276f2a0-2ad7-4322-9ba9-f770d3b368db")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "CPP[0..1]" input
-			(at 80.01 87.63 0)
-			(uuid "3665bded-d1a9-46f0-94b5-a61d5d458cb9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(instances
-			(project "DIY-Video"
-				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678"
-					(page "4")
 				)
 			)
 		)

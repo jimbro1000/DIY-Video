@@ -1885,18 +1885,6 @@
 		)
 		(uuid "62f5a16c-1137-4c9c-aa68-d77fd7dd145e")
 	)
-	(text "OPTION B (timing-review.md §8): this U21-U24 chain is RETIRED. U24 Za no longer drives LoadPixelData;\\nthe byte strobe now comes from the BitmapPixelCounter board (U151/U153/U128). J17-4 still carries LoadPixelData\\nas a pass-through. Board can be depopulated or removed in a later revision (U21/U23 ~PE are still tied to GND)."
-		(exclude_from_sim no)
-		(at -17.526 205.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 200 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc2a9010-ba13-48e2-9806-e2c769511d75")
-	)
 	(text_box "U21 counts raw clock ticks and acts as a clock divider to reduce the clock by 2, 4, 8 or 16\n\nHLoadEnable is a continuous signal, the duration of which is the width of the viewport"
 		(exclude_from_sim no)
 		(at 76.2 38.1 0)
@@ -1936,6 +1924,27 @@
 			(justify left top)
 		)
 		(uuid "46750a0f-173c-406d-9337-b9b51f2bd41a")
+	)
+	(text_box "OPTION B (timing-review.md §8): this U21-U24 chain is RETIRED. U24 Za no longer drives LoadPixelData;\\nthe byte strobe now comes from the BitmapPixelCounter board (U151/U153/U128). J17-4 still carries LoadPixelData\\nas a pass-through. Board can be depopulated or removed in a later revision (U21/U23 ~PE are still tied to GND)."
+		(exclude_from_sim no)
+		(at 217.17 148.59 0)
+		(size 65.4684 15.3988)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 200 0 0 1)
+			)
+			(justify left)
+		)
+		(uuid "7ee31042-93bb-4294-bd13-16ff55b82668")
 	)
 	(text_box "The BitmapDataCounter module defines when the BitmapPixelData module needs to load a fresh byte of data from the bitmap data bus\n\nTo do calculate when to load the module needs to run a separate counter clocked off the same source as the main pixel counter\nThe ViewPort module contains a trigger to start the counter out of phase with the data boundary so the data is correctly loaded in advance. Note this does not trigger the memory access, that requires another trigger event in another phase so that the data bus can be prepared before the load action takes place\n\nThe number of clock ticks per pixel and bits per pixel both impact how frequently the load signal fires. In this simplified design the faster timing options are not used but can be implemented from this design if needed"
 		(exclude_from_sim no)
@@ -2017,6 +2026,12 @@
 		(uuid "0e3d910b-c578-4ade-a319-49d14784927f")
 	)
 	(junction
+		(at 80.01 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f4adfb4-dada-436c-9531-25be9df8fea6")
+	)
+	(junction
 		(at 127 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2071,12 +2086,6 @@
 		(uuid "5e10a0d6-5afb-46c4-97c1-abcfa4f48325")
 	)
 	(junction
-		(at 172.72 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5e960ae4-0326-4a08-a0b3-b4a09afe74cc")
-	)
-	(junction
 		(at 120.65 181.61)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2111,12 +2120,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a3a2f8f9-3a8a-476d-8c00-5f062a42e8c5")
-	)
-	(junction
-		(at 80.01 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a3e1684d-266d-4cbb-b405-f942e3bb4c4c")
 	)
 	(junction
 		(at 220.98 85.09)
@@ -2169,6 +2172,18 @@
 		(uuid "5093a52f-7294-407d-b3a4-a506cee8b125")
 	)
 	(no_connect
+		(at 132.08 161.29)
+		(uuid "57c4c82e-7c0c-4064-a174-21df4b0f226d")
+	)
+	(no_connect
+		(at 132.08 144.78)
+		(uuid "71ab00b5-cbdf-4c5d-b206-72b54cca08b0")
+	)
+	(no_connect
+		(at 111.76 144.78)
+		(uuid "758425b9-3c83-48ec-83c4-d88996571e65")
+	)
+	(no_connect
 		(at 152.4 91.44)
 		(uuid "7a623ccc-920d-4a04-af6b-d3ae467ba53f")
 	)
@@ -2177,8 +2192,36 @@
 		(uuid "7af42d27-f29f-4f12-ad45-40a8b14560c6")
 	)
 	(no_connect
+		(at 111.76 161.29)
+		(uuid "80b6b064-c289-4fc3-b010-3923de01d992")
+	)
+	(no_connect
+		(at 147.32 161.29)
+		(uuid "9d7de4ca-444c-45a7-ae07-0a760b19e935")
+	)
+	(no_connect
+		(at 147.32 144.78)
+		(uuid "a557abef-a40a-4083-bd38-fe22aea194e7")
+	)
+	(no_connect
 		(at 246.38 90.17)
 		(uuid "b328237c-76e0-43bb-961c-c61528173f2e")
+	)
+	(no_connect
+		(at 151.13 144.78)
+		(uuid "b5698b6b-c1c4-49ab-af05-a57d129b1f56")
+	)
+	(no_connect
+		(at 166.37 144.78)
+		(uuid "d8b2aa1d-2877-415d-b295-4ae21112abf0")
+	)
+	(no_connect
+		(at 127 161.29)
+		(uuid "e95d25f2-8f30-4bbb-8e01-c37dc97cb651")
+	)
+	(no_connect
+		(at 127 144.78)
+		(uuid "f9372991-37d4-4d87-b345-dfa93af2ff1a")
 	)
 	(bus_entry
 		(at 45.72 60.96)
@@ -2328,13 +2371,13 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 80.01) (xy 172.72 85.09)
+			(xy 172.72 85.09) (xy 172.72 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3af232f4-797a-4861-b5de-b0a40996e61a")
+		(uuid "32593cfd-47e6-4736-8a97-9c0337da42d2")
 	)
 	(wire
 		(pts
@@ -2395,16 +2438,6 @@
 			(type default)
 		)
 		(uuid "4f196bc9-8802-4449-adfd-9993ff86ca5c")
-	)
-	(wire
-		(pts
-			(xy 80.01 81.28) (xy 80.01 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5074a934-fb3f-4b71-97fd-d9f4557d93cf")
 	)
 	(wire
 		(pts
@@ -2645,6 +2678,16 @@
 			(type default)
 		)
 		(uuid "d91524e3-2169-4bd9-ab60-76c56a376182")
+	)
+	(wire
+		(pts
+			(xy 80.01 86.36) (xy 80.01 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd2ecc86-2cbd-4349-9120-624368b8095a")
 	)
 	(wire
 		(pts
@@ -4846,7 +4889,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 140.97 161.29 0)
+		(at 139.7 161.29 0)
 		(unit 6)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4857,7 +4900,7 @@
 		(fields_autoplaced yes)
 		(uuid "5eb0f53a-6096-4a6c-a2b3-dfeb9abd831f")
 		(property "Reference" "U118"
-			(at 140.97 152.4 0)
+			(at 139.7 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4867,7 +4910,7 @@
 			)
 		)
 		(property "Value" "74LS04"
-			(at 140.97 154.94 0)
+			(at 139.7 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4877,7 +4920,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 140.97 161.29 0)
+			(at 139.7 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4888,7 +4931,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS04"
-			(at 140.97 161.29 0)
+			(at 139.7 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4899,7 +4942,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 140.97 161.29 0)
+			(at 139.7 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

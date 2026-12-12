@@ -5771,8 +5771,28 @@
 		(uuid "fd73f719-891b-459a-be65-c0cb97d02bb0")
 	)
 	(no_connect
+		(at 184.15 293.37)
+		(uuid "17e6123a-04f7-4101-bb05-de701b303669")
+	)
+	(no_connect
+		(at 199.39 293.37)
+		(uuid "254ac282-3a11-441c-85d0-e2c4f18ff216")
+	)
+	(no_connect
 		(at 199.39 308.61)
 		(uuid "3b709119-a145-4751-a7c4-2513a0803ad5")
+	)
+	(no_connect
+		(at 199.39 280.67)
+		(uuid "4d7f5c03-7dd6-4a1a-b93b-22e74516ff29")
+	)
+	(no_connect
+		(at 184.15 280.67)
+		(uuid "ba0c4c64-dbbd-455f-8244-82059a44cf78")
+	)
+	(no_connect
+		(at 184.15 308.61)
+		(uuid "f8a852e9-e7b4-4682-b428-20074d1377c9")
 	)
 	(bus_entry
 		(at 383.54 217.17)
@@ -19194,84 +19214,6 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/b4a8dfc1-0243-4f05-9d5e-7b1cd7a9c491"
 					(reference "#PWR0420")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 184.15 308.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4a5f09a5-ea66-4c01-9fd1-640479df9ccc")
-		(property "Reference" "#PWR0333"
-			(at 184.15 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 184.15 303.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 184.15 308.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 184.15 308.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 184.15 308.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d4b48243-aff7-41b6-a794-b0bde4af9115")
-		)
-		(instances
-			(project "DIY-Video"
-				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/b4a8dfc1-0243-4f05-9d5e-7b1cd7a9c491"
-					(reference "#PWR0333")
 					(unit 1)
 				)
 			)

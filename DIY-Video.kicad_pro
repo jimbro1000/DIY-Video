@@ -527,7 +527,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4
@@ -719,7 +719,7 @@
         "uuid": "6c4ef05c-ecf5-4bee-ae4e-d72f13738678"
       }
     ],
-    "used_designators": "",
+    "used_designators": "C76-79,J46,J104",
     "variants": []
   },
   "sheets": [
@@ -734,10 +734,6 @@
     [
       "4023660c-3ec4-409a-be3a-58018e7d8eb1",
       "ViewPort"
-    ],
-    [
-      "ea58d469-cf1f-4bb0-82ac-67bd50353b02",
-      "BitmapDataCounter"
     ],
     [
       "935d5772-4398-4369-8a3a-93d8947ae994",

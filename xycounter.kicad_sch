@@ -11716,7 +11716,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 331.47 153.67 0)
+		(at 312.42 153.67 0)
 		(unit 5)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11726,7 +11726,7 @@
 		(dnp no)
 		(uuid "6d3cac83-5b3b-484d-b034-70d00e46e46a")
 		(property "Reference" "U8"
-			(at 331.47 150.114 0)
+			(at 312.42 150.114 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11736,7 +11736,7 @@
 			)
 		)
 		(property "Value" "74LS04"
-			(at 331.47 148.082 0)
+			(at 312.42 148.082 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11746,7 +11746,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 331.47 153.67 0)
+			(at 312.42 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11757,7 +11757,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS04"
-			(at 331.47 153.67 0)
+			(at 312.42 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11768,7 +11768,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 331.47 153.67 0)
+			(at 312.42 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13503,7 +13503,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 373.38 153.67 0)
+		(at 334.01 139.7 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13513,7 +13513,7 @@
 		(dnp no)
 		(uuid "a9581bb8-ebaf-4be3-8ec4-dbd5b26a96db")
 		(property "Reference" "U8"
-			(at 373.38 149.86 0)
+			(at 334.01 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13523,7 +13523,7 @@
 			)
 		)
 		(property "Value" "74LS04"
-			(at 373.38 147.828 0)
+			(at 334.01 133.858 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13533,7 +13533,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 373.38 153.67 0)
+			(at 334.01 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13544,7 +13544,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS04"
-			(at 373.38 153.67 0)
+			(at 334.01 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13555,7 +13555,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 373.38 153.67 0)
+			(at 334.01 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14627,7 +14627,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 353.06 153.67 0)
+		(at 334.01 153.67 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14637,7 +14637,7 @@
 		(dnp no)
 		(uuid "c43b7893-f9d1-4bdb-b5a7-327bfc3f8335")
 		(property "Reference" "U8"
-			(at 353.06 149.86 0)
+			(at 334.01 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14647,7 +14647,7 @@
 			)
 		)
 		(property "Value" "74LS04"
-			(at 353.06 147.828 0)
+			(at 334.01 147.828 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14657,7 +14657,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 353.06 153.67 0)
+			(at 334.01 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14668,7 +14668,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS04"
-			(at 353.06 153.67 0)
+			(at 334.01 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14679,7 +14679,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 353.06 153.67 0)
+			(at 334.01 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -7410,7 +7410,7 @@
 		(uuid "27f7239f-fff5-495c-9c80-53fb000af61a")
 	)
 	(label "BA7"
-		(at 137.16 45.72 180)
+		(at 137.16 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7520,7 +7520,7 @@
 		(uuid "39006c92-8cb0-4744-ba8a-72bc1ef93445")
 	)
 	(label "BA8"
-		(at 137.16 48.26 180)
+		(at 137.16 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8100,7 +8100,7 @@
 		(uuid "933a95a1-faeb-48d9-aeb1-6ec481b5dadb")
 	)
 	(label "BA12"
-		(at 137.16 58.42 180)
+		(at 137.16 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8540,7 +8540,7 @@
 		(uuid "d37b4caa-2303-4d71-807f-05b5bec26696")
 	)
 	(label "BA13"
-		(at 137.16 60.96 180)
+		(at 137.16 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8550,7 +8550,7 @@
 		(uuid "d3ca8d26-21db-4db1-825e-d6b5508c8df8")
 	)
 	(label "BA9"
-		(at 137.16 50.8 180)
+		(at 137.16 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8560,7 +8560,7 @@
 		(uuid "d4086a2d-0981-4ab7-9a00-f06e8af817e6")
 	)
 	(label "BA11"
-		(at 137.16 55.88 180)
+		(at 137.16 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8570,7 +8570,7 @@
 		(uuid "d5960ca6-a21c-46e2-895d-99f1a42bc0cb")
 	)
 	(label "BA10"
-		(at 137.16 53.34 180)
+		(at 137.16 48.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8780,7 +8780,7 @@
 		(uuid "f5783a4e-75ce-4ea0-8e10-c1f8a64a7264")
 	)
 	(label "BA14"
-		(at 137.16 63.5 180)
+		(at 137.16 45.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
