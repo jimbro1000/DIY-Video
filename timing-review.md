@@ -578,7 +578,7 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High — **fixed, §12.7** |
 | F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High — **fixed, §12.8** |
 | F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High — **fixed, §12.8** |
-| F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) |
+| F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) — **fixed, §12.9** |
 | F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High |
 | F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
 | F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium |
@@ -839,3 +839,50 @@ Backup of every sheet and the project file: `.konnect/rollback/pre-F19-20261212-
 - **Netlist:** every new and rewired pin is on the stated net. U177.6 → U173.12 is wired directly.
 - **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F18.
 - **Render:** both sheets checked.
+
+### 12.9 Applied: F21, registered palette select (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F21-20261212-171526/`. Only `PaletteMux.kicad_sch` (PaletteMultiplexer) changed.
+
+**Register.** U179 (74HCT377, new) registers the palette select and the output-source select together.
+
+| Pin(s) | Net |
+|---|---|
+| D0–D3 | `SelPalette0..3` (U158 outputs and R23–R26 pull-downs, unchanged) |
+| D4–D6 | `VSource0..2` (from J115, unchanged; U42 still decodes the raw code for the U158 enables) |
+| D7 / Q7 | GND / no-connect |
+| Q0–Q3 | `SelPaletteR0..3` → U62/U63 A0–A2 and E2/E3 (were `SelPalette0..3`) |
+| Q4–Q6 | `VSourceR0..2` → U159/U160/U161 S0–S2 (were `VSource0..2`) |
+| CP | `14M` |
+| `~E` | `~{PalLoad}` = NOR(`PixelClock`, `~{HCountEnable}`), U180A (74ACT02, new; B–D spare, inputs to GND) |
+
+**Why it is clock-enabled.** The index path takes about 108 ns: U30 → U33–U39 (151) → U40/U41 (153) → U158. That is more than one 70 ns clock. A register loading on every clock would capture a half-settled value on the first clock of each 2-clock pixel at CPP 0.
+- **Inside the count window:** `~{PalLoad}` is low only on `PixelClock` edges. These are the edges where U31 and U30 move to the next pixel, so the register captures each pixel at the end of its own period, 2^(CPP+1) clocks (≥ 140 ns) after it started to change.
+- **Outside the window:** `PixelClock` stops, and `~{HCountEnable}` high keeps the register loading every clock. So the border, sync and blank still update.
+
+**Effect.**
+- **Clean code changes:** all four palette bits and all three source bits now change on the same edge. The 238s no longer decode intermediate codes, and the 4051s no longer pass through intermediate channels (the glitch in F21).
+- **Latency:** the palette image now comes out one pixel later. The window edges are quantised to pixel edges and stay lined up with the pixels, because the source select goes through the same register.
+- **Select levels:** `VSource` now reaches the HC4051 selects through an HCT output. Before, an LS148 drove them directly, which is below the HC input high level.
+
+**Switches.** U43–U58 changed from CD4066B to 74HC4066: same pinout, same supply pins (14/7), and the HCT238 outputs drive them. At 5 V the 74HC4066 switches in about 15–25 ns, against 70–140 ns for the CD4066B, and its on-resistance is about 50 Ω instead of a few hundred. So the overlap where two palette levels are tied together shrinks in proportion.
+
+**Timing at CPP 0 (pixel = 140 ns).**
+- **Select path:** 377 CP→Q ≈ 30 + 238 ≈ 30 + HC4066 enable ≈ 25 ≈ 85 ns, within the 140 ns pixel. Before this fix it was about 140 ns typical and 280 ns worst.
+- **Enable path:** U26 CP→Q ≈ 20 + U27 (F253) ≈ 9 + U180 ≈ 8 + 377 `~E` set-up ≈ 25 ≈ 62 ns, against 70.
+- **Data:** the register samples at least 140 ns after the index starts to change, against about 108 ns needed.
+- **Result:** palette modes work at CPP 0, and no CPP restriction is needed.
+
+**8 bpp.**
+- **Inside the window:** the DAC path (U155, every clock) is unchanged. `VSourceR` is 5 (ISource) throughout the window.
+- **Window start:** the DAC switches on one clock before `VSourceR` reaches 5. That clock still selects channel 7, which is also `ISource`, so nothing visible changes.
+
+**Limits.**
+- **Right edge of the window:** when the window closes, U158 changes from the bitmap half to the border half about 85–100 ns after the edge. The register loads every clock from then on, so the first clock after the window can show one stray palette for 70 ns before the border colour settles. The same thing happened before this change. Fixing it would mean taking the U158 enables from the registered `VSourceR`, which changes the U158 timing.
+- **Connector pin:** `PixelClock` reaches this sheet as a global label. On a split-board build it needs a connector pin (J114 and J115 are full; J16 pin 8 carries `14M`).
+- **Output levels:** if any palette level relied on the CD4066 on-resistance, check the RGB output levels after the switch change.
+
+**Checks.**
+- **Netlist:** U179 and U180 are on the nets above. U62/U63 take only `SelPaletteR*` and U159–U161 only `VSourceR*`. U158, R23–R26 and U42 stay on the raw nets.
+- **ERC:** 22 errors, unchanged and all pre-existing. 324 items in total, the same as after F19.
+- **Render:** checked. The §10 note on the sheet was moved 12.7 mm left to clear U179's labels.
