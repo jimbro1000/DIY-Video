@@ -563,3 +563,128 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 **Timing.** The 4051 select-to-output delay is about 20–40 ns at 5 V. The select comes from the same `VSource` lines as U42, so the switch to black lines up with the palette switch to within one pixel (70 ns). An on-resistance of about 70 Ω in series with the DAC node is the same order as the 4053 it replaces.
 
 **Removed.** U61 (74LS21, `BlankRGB`) was redundant with the 4051 and has been deleted: units 1 and 3 on PaletteMultiplexer with their V0–V2 labels and power, and the spare unit 2 with its no-connects on the root. Palette 0 is now free to be any colour. ERC is unchanged at 22 errors (all pre-existing), and the netlist has U60 removed with each channel on the nets shown above. Backup: `.konnect/rollback/pre-blackmux-20261212-142118/`.
+
+## 12. Full-design timing and multiplexing review (2026-12-12)
+
+*Review only; no schematic changes. Source: KiCad netlist export of commit `f211e25`, plus a direct read of `Interface0.kicad_sch` (see F26). Delay figures are approximate LS/HC worst-case values, as in §1.*
+
+### 12.1 Summary
+
+| # | Fault | Where | Severity |
+|---|---|---|---|
+| F15 | X/Y position counters are ripple-clocked from TC, but their clear is synchronous: only U1/U4 reset, and the upper stages step one count early | PositionCounters U1–U6 | Critical — **fixed, §12.4** |
+| F16 | Video connector sync pins are not connected: J1-7 `/HSync` and J1-9 `/VSync` are single-node nets | Root J1 | Critical |
+| F17 | Row start never advances: the address counter is reloaded from `RA` before U100/U101 capture `IBA` as the next row start, and the reload also holds the counter for the whole of every repeated line | BitmapAddressRegister U104, U100/U101, U78–U81 | Critical |
+| F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High |
+| F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High |
+| F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High |
+| F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) |
+| F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High |
+| F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
+| F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium |
+| F24 | PAL vertical window is 210 lines (72–282), not 200. At 8 bpp / CPP 0 that is 33,600 bytes, so the bottom 5 rows wrap to the start of RAM | ViewPort U16 | Medium |
+| F25 | Sync and blank are SR latches set and reset from unregistered partial decodes (the F10 pattern, which §8 fixed only for the viewport) | FrameTiming U59, root U66 | Medium |
+| F27 | Sync and geometry outside nominal: HSync 52 clocks (3.6 µs), VSync 33 lines (≈2.1 ms), line length 917 clocks for both NTSC and PAL, and the window at X 40–360 is at the far left of the visible line | FrameTiming, ViewPort | Medium (check intent) |
+| F28 | `~{Border}` is inverted (U69 NAND, then U127 inverter): it is asserted whenever another source is active. Harmless, because U68 gives the border code when no input is active | FrameTiming U69/U127 | Low |
+
+**Checked and correct:**
+- Pixel mux bit mapping in all modes: MSB-first, U33–U41.
+- Priority order at U68 and the 4051 channel mapping.
+- NTSC vertical window: 200 lines, 47–247.
+- First bitmap byte of a line at 8 bpp: about 108 ns needed against 140 ns available.
+- The registered horizontal window (U154).
+
+### 12.2 Details and fixes
+
+**F15 — position counters.**
+- **As wired:** U2 CP = U1 TC, U3 CP = U2 TC, U4 CP = `ResetX` (U8), U5/U6 CP = TC of the stage before. All `~MR` pins are synchronous.
+- **Reset fails:** when `~{ResetX}` goes low at X = 916, only U1 (clocked by `14M`) clears. U2/U3 get no clock edge, so X goes from 0x394 to 0x390 and keeps counting.
+- **Early step:** the upper stages also advance when the stage below reaches 15, not when it wraps, so X reads N+16 for one clock in every 16. Y has the same faults.
+- **Fix, X:** all six CP = `14M`, TC → CET down each chain (the standard synchronous cascade).
+- **Fix, Y:** U4 CET = `ResetX` (the one-clock line-end pulse). Y `~MR` = `~{ResetY}` OR `~{ResetX}`, using a spare 74LS32 gate (U9 C/D or U19 B), so Y clears only on the last clock of the last line.
+
+**F16 — sync output.** Connect `~{HSync}`/`~{VSync}` to J1-7/J1-9 through a buffer (74HCT244 or an ACT gate, with 47–68 Ω series resistors). Both are active-low, which suits most RGB monitors. A TV/SCART input needs composite sync: AND the two signals.
+
+**F17 — row start.**
+- **Reload:** Reload (U104B) = `~{HSync}`·`~{RC0}`·`~{RC1}`·`~{RC2}`. So `~PE` is low during every HSync, and for the whole line whenever RC ≠ 0.
+- **Capture:** U100/U101 clock on the rising edge of `~{RRMR}`, which follows U102 at the end of HSync. By then the counter has already been reloaded with `RA`, so `RA` captures itself.
+- **Fix part 1:** U78–U81 `~PE` = `~{HSync}` only.
+- **Fix part 2:** U100/U101 CP = `HBlank`·`LastRow`, where `LastRow` = NOT `~{RRMR}`. The capture then happens at X = 804, after the window closes and before HSync reloads. `~{RRMR}` already includes `~{VSync}`, so `RA` = 0 is captured during VSync. U102 stays as it is.
+
+**F18 — repeat decode.**
+- **Faults:** `~{Reset4}` decodes only RC1 (first true at RC = 2) and `~{Reset8}` only RC2 (RC = 4). U105 O0 is not connected.
+- **Fix:** end a row at RC = 0 / 1 / 3 / 7. That means `~{Reset1}` = O0, `~{Reset4}` = O2 + NAND(RC0, RC1) and `~{Reset8}` = O3 + NAND(RC0, RC1, RC2). U104A then needs a fifth input, or a 74LS20/30.
+- **Text mode:** 8-line text needs this, because `RC0..2` are the font row address.
+
+**F19 — host vs display.**
+- **Address clash:** `~{ExtAdd}` = `~{ExtRead}`·`~{ExtWrite}`, raw from J4. If the host accesses the RAM inside the fetch window (X ≈ 37–357 on 200 of the lines), U72/U73 and U74/U75 both drive `BA`.
+- **Writes:** `~WE` can strobe at the display address.
+- **Bus pollution:** unless the host board already decodes these strobes to this device, every host bus cycle also reaches the RAM, and U82 drives the host data bus on every host read.
+- **Fix, select:** gate the strobes with the memory select (`DevSel0`, as `~{IntMem}` was apparently meant to do).
+- **Fix, arbitration:** either allow host access only while `~{BitmapRead}` is high (and stall the host, or let it accept snow), or time-slice the RAM. At 12 ns it can serve both within one 70 ns clock.
+
+**F20.** Rewire U77 pin 1 to `~{ExtWrite}` and U82 pin 1 to `~{ExtRead}`. As drawn, U77a fights the RAM outputs on host reads, and U82a fights the host's data bus on host writes.
+
+**F21 — palette speed.**
+- **Path:** U30 CP→Q 27 + U31→151 select 38 + 153 25 + U158 18 + 238 30 + CD4066 control-to-on 70–140 (at V_DD = 5 V) ≈ 140 ns typical, 280 ns worst. That is against a 140 ns pixel at CPP 0.
+- **Side effects:** the 4066 on/off overlap briefly ties two palette levels together. The 238 decodes intermediate codes while `SelPalette` bits change at different times.
+- **Fix:** register `SelPalette0..3` (74HCT574 on `14M`, after U158), so every bit changes together. Then either restrict palette modes to CPP ≥ 1 (280 ns pixels), or later replace the 4066 bank with a palette RAM and DAC like the 8 bpp path.
+
+**F22.**
+- **Fault:** `/ControlRegisters/PageSize0..1` and `PagedA13..14` have no driver; the register values are on separate `/RegisterInterface/` nets at J63. The same applies to `~{SelectRegister5}`, `~{ClkExtRead}` and `~{ClkExtWrite}`.
+- **Result:** floating LS inputs read high, so `Page13` = `Page14` = 1.
+- **Fix:** carry these signals into the ControlRegisters sheet through hierarchical pins.
+
+**F23.**
+- **Fault:** U30's last pre-window load is 2 clocks after `~{BitmapRead}` goes low. RAM → U70 → `BD` → KM28C64A (150–250 ns) → U139/U140 needs about 360 ns.
+- **Fix:** open the fetch window earlier. Dropping X2 from the U113 set decode makes it X = 32, which gives 6 clocks (420 ns). The other bytes of the line have at least 16 clocks at 1 bpp and are fine.
+
+**F24.** Change the PALVEnd decode from Y1·Y3·Y4·Y8 (282) to Y4·Y8 (272), giving a 200-line window. Or centre it, for example at 56–256.
+
+**F25.**
+- **Fault:** after F15 the counters are synchronous, but the decode gates still skew. That can glitch the cross-coupled NAND latches and cause sync jitter.
+- **Fix:** register `~{HSync}`, `~{VSync}` and `~{Blank}` on `14M` with a 74LS175. U154 D3 is spare, which covers one of them.
+
+**F26.**
+- **Fault:** U122 Q0/Q1 carry the labels `C0`/`C1`, the same as U121. This is probably a copy-paste error and they were meant to be `C4`/`C5`.
+- **Other ERC errors on this sheet:** U121 `~MR` and IC26 CA1/CB2 have no driver.
+- **Netlist gap:** the DragonInterface parts are missing from the kicad-cli netlist export. Check the sheet's symbol instances before updating the PCB.
+
+**F27.**
+- **HSync:** NTSC calls for 4.7 µs (67 clocks); here it runs X 820–872.
+- **VSync:** standard is 3 lines. Here it starts on the last line and runs to Y5 (Y = 32).
+- **NTSC line:** 910 clocks is nominal. It would need its own X reset decode selected by `Format`.
+- **Picture position:** the window covers 320 of about 800 visible clocks and starts 2.8 µs after blanking ends, so on a TV much of the left edge falls in overscan. Centring it means moving the U12/U13/U20/U112/U113 decodes.
+
+### 12.3 Not checked
+
+- The backplane routing between module connectors, beyond the items already listed in §8.4 and §10.
+- The register-block boards (separate KiCad project) and PaletteGenerator levels.
+- No HDL re-simulation. F15 and F17 would each stop a correct raster on real hardware, so they should be fixed before simulating again.
+
+### 12.4 Applied: F15 (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F15-20261212-151911/`. Only `xycounter.kicad_sch` changed.
+
+| Part | CP | CEP | CET | `~MR` |
+|---|---|---|---|---|
+| U1 (X0–3) | `14M` (unchanged) | +5V | +5V | `~{ResetX}` |
+| U2 (X4–7) | `CX0` → **`14M`** | +5V → **`CX0`** (U1 TC) | +5V | `~{ResetX}` |
+| U3 (X8–11) | `CX1` → **`14M`** | +5V → **`CX0`** | +5V → **`CX1`** (U2 TC) | `~{ResetX}` |
+| U4 (Y0–3) | `ResetX` → **`14M`** | +5V → **`ResetX`** | +5V | `~{ResetY}` → **`~{ClrY}`** |
+| U5 (Y4–7) | `CY0` → **`14M`** | +5V → **`ResetX`** | +5V → **`CY0`** (U4 TC) | → **`~{ClrY}`** |
+| U6 (Y8–11) | `CY1` → **`14M`** | +5V → **`ResetX`** | +5V → **`CY1`** (U5 TC) | → **`~{ClrY}`** |
+| U9C (spare 74LS32, moved onto the sheet) | — | — | — | `~{ClrY}` = `~{ResetY}` + `~{ResetX}` |
+
+**Carry scheme.** This is the look-ahead form from the '163 datasheet. The first stage's TC (or `ResetX` for Y) goes to every later stage's CEP. Each later stage's TC, which no longer depends on that fast enable, goes to the next stage's CET.
+
+**Critical path.**
+- X: U1 CP→TC (35 ns) + CEP setup (20 ns) = 55 ns against a 69.8 ns clock.
+- Y: U1 CP→Q (27) + U10 (20) + U8D (15) + CEP setup (20) ≈ 82 ns worst case, about 52 ns typical. The worst case is over one clock. U10 and U8 are now specified as **74ALS30** and **74ALS04** (Value field only; same pinout and LS symbols): U1 CP→Q (27) + U10 ALS (≈12) + U8D ALS (≈11) + CEP setup (20) ≈ 70 ns worst case. That is level with the 69.8 ns clock, and about 45 ns typical. For guaranteed worst-case margin, register `ResetX` instead.
+
+**Y clear.** Y now clears only on the last clock of the last line (`~{ResetY}` and `~{ResetX}` both low), the same clock that wraps X. `~{ResetY}` still drives U59 (VSync) and the connectors unchanged.
+
+**Checks.**
+- **Netlist:** every pin above is on the stated net.
+- **Cycle model:** X counts 0–916 (917 clocks a line). Y counts 0–261 (NTSC) and 0–311 (PAL), with every line present and a clean wrap.
+- **ERC:** 22 errors, unchanged and all pre-existing. The only item on this sheet is the existing `Format` label warning.
