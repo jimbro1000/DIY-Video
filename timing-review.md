@@ -573,7 +573,7 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | # | Fault | Where | Severity |
 |---|---|---|---|
 | F15 | X/Y position counters are ripple-clocked from TC, but their clear is synchronous: only U1/U4 reset, and the upper stages step one count early | PositionCounters U1–U6 | Critical — **fixed, §12.4** |
-| F16 | Video connector sync pins are not connected: J1-7 `/HSync` and J1-9 `/VSync` are single-node nets | Root J1 | Critical |
+| F16 | Video connector sync pins are not connected: J1-7 `/HSync` and J1-9 `/VSync` are single-node nets | Root J1 | Critical — **fixed, §12.5** |
 | F17 | Row start never advances: the address counter is reloaded from `RA` before U100/U101 capture `IBA` as the next row start, and the reload also holds the counter for the whole of every repeated line | BitmapAddressRegister U104, U100/U101, U78–U81 | Critical |
 | F18 | Row-repeat decode gives 2/3/5 lines instead of 2/4/8, and RR = 0 (1 line) never ends a row (U105 O0 unconnected) | BitmapAddressRegister U105, U106 | High |
 | F19 | No arbitration between host and display access to the RAM; host strobes are not qualified by a memory select (`~{IntMem}` is computed but unused) | BitmapMemory, ControlRegisters U83 | High |
@@ -688,3 +688,21 @@ Backup of every sheet and the project file: `.konnect/rollback/pre-F15-20261212-
 - **Netlist:** every pin above is on the stated net.
 - **Cycle model:** X counts 0–916 (917 clocks a line). Y counts 0–261 (NTSC) and 0–311 (PAL), with every line present and a clean wrap.
 - **ERC:** 22 errors, unchanged and all pre-existing. The only item on this sheet is the existing `Format` label warning.
+
+### 12.5 Applied: F16 (2026-12-12)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F16-20261212-153147/`. Only the root sheet `DIY-Video.kicad_sch` changed.
+
+| Part | Connection |
+|---|---|
+| U162 74HCT244 (SOIC-20W), new | 1A0 (pin 2) = `~{HSync}`, 1A1 (pin 4) = `~{VSync}` (global labels). `~1OE`, `~2OE` and the unused inputs 1A2, 1A3 and 2A0–2A3 go to GND. The unused outputs (1Y2, 1Y3, 2Y0–2Y3) are no-connect. |
+| R28 68 Ω (0603), new | 1Y0 (pin 18) → `~{HSyncOut}` → J1-7 |
+| R29 68 Ω (0603), new | 1Y1 (pin 16) → `~{VSyncOut}` → J1-9 |
+| C87 10 nF (0603), new | U162 decoupling, +5V to GND |
+| J1 pin labels | `HSync` → `~{HSyncOut}`, `VSync` → `~{VSyncOut}` |
+
+**Output.** The connector carries separate syncs, both negative-going: H about 3.6 µs (X 820–872) and V from `~{ResetY}` to Y5. The HCT input threshold accepts LS levels. The buffer adds about 15–20 ns, the same on both sync lines, and nothing else is loaded by J1. A TV or SCART input needs composite sync, which is the AND of the two signals (low when either is low). That is not fitted. J1 pins 17 and 19 are unused (no-connect), so composite sync could go on pin 17 using a spare AND gate if wanted. Sync widths and geometry are still those in F27.
+
+**Checks.**
+- **Netlist:** `~{HSync}` and `~{VSync}` now each include a U162 input. J1-7 is `R28–J1` and J1-9 is `R29–J1`. The old single-node `/HSync` and `/VSync` nets are gone.
+- **ERC:** 22 errors, unchanged and all pre-existing; 325 items in total, down from 327 because the two dangling J1 labels are gone.
