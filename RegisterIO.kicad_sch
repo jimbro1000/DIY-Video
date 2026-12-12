@@ -8225,29 +8225,6 @@
 		)
 		(uuid "09a9d64d-bc5c-4c48-ad90-64f43af8367f")
 	)
-	(global_label "PageSize0"
-		(shape passive)
-		(at 212.09 21.59 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0ad7207c-3c19-4fb1-9f04-b040049662df")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 212.09 21.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "IBA4"
 		(at 30.48 29.21 180)
 		(effects
@@ -9378,29 +9355,6 @@
 		)
 		(uuid "7b7a71fd-1e2e-49d0-b83d-85b5f36b211e")
 	)
-	(global_label "PagedA14"
-		(shape passive)
-		(at 212.09 29.21 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7cf3fee5-66ac-4c82-88e2-3484add50fb4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 212.09 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "X1"
 		(at 148.59 22.86 180)
 		(effects
@@ -9690,29 +9644,6 @@
 			(justify right bottom)
 		)
 		(uuid "9e208898-d09a-491f-8d67-9d9daa8655d7")
-	)
-	(global_label "PageSize1"
-		(shape passive)
-		(at 212.09 24.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9fc2144f-0954-4978-b5c2-7b91dce22108")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 212.09 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 	)
 	(label "~{VPInt}"
 		(at 231.14 29.21 180)
@@ -10524,29 +10455,6 @@
 		)
 		(uuid "ed55b61f-d3e3-4088-8a0a-334c04a3f9f1")
 	)
-	(global_label "PagedA13"
-		(shape passive)
-		(at 212.09 26.67 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ee313798-f491-4905-9a9f-e54d4e153349")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 212.09 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "Y3"
 		(at 119.38 62.23 180)
 		(effects
@@ -10808,6 +10716,29 @@
 		(uuid "0a2242da-a4c1-4ff9-ac3c-f2429cdf03a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 18.7258 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "PageSize0"
+		(shape passive)
+		(at 212.09 21.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0ad7207c-3c19-4fb1-9f04-b040049662df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11320,6 +11251,29 @@
 			)
 		)
 	)
+	(global_label "PagedA14"
+		(shape passive)
+		(at 212.09 29.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7cf3fee5-66ac-4c82-88e2-3484add50fb4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "~{A}{slash}G"
 		(shape input)
 		(at 227.33 21.59 180)
@@ -11429,6 +11383,29 @@
 		(uuid "9d729ef8-1f33-423b-a9a1-23aae568ae0c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.3344 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "PageSize1"
+		(shape passive)
+		(at 212.09 24.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9fc2144f-0954-4978-b5c2-7b91dce22108")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11765,6 +11742,29 @@
 		(uuid "e3d2df05-62db-4cb6-bfc6-9e4caead142d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 22.5358 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "PagedA13"
+		(shape passive)
+		(at 212.09 26.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ee313798-f491-4905-9a9f-e54d4e153349")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -9940,7 +9940,7 @@
 		)
 		(uuid "0882b02e-b404-45e9-bd62-15574027bad4")
 	)
-	(label "C1"
+	(label "C5"
 		(at 214.63 29.21 0)
 		(effects
 			(font
@@ -10190,7 +10190,7 @@
 		)
 		(uuid "2b6c0702-f7b1-448c-af53-14da93990705")
 	)
-	(label "C0"
+	(label "C4"
 		(at 214.63 26.67 0)
 		(effects
 			(font
