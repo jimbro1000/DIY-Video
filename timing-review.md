@@ -580,11 +580,11 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F20 | Half-buffer enables on the wrong strobe: U77 1OE = `~{ExtAdd}` (should be `~{ExtWrite}`), U82 1OE = `~{ExtAdd}` (should be `~{ExtRead}`) | BitmapMemory U77, U82 | High — **fixed, §12.8** |
 | F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) — **fixed, §12.9** |
 | F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High — **fixed, §12.10** |
-| F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
+| F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High — **fixed in fd052d1, §12.14** |
 | F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium — **fixed, §12.11** |
 | F24 | PAL vertical window is 210 lines (72–282), not 200. At 8 bpp / CPP 0 that is 33,600 bytes, so the bottom 5 rows wrap to the start of RAM | ViewPort U16 | Medium — **fixed, §12.12** |
 | F25 | Sync and blank are SR latches set and reset from unregistered partial decodes (the F10 pattern, which §8 fixed only for the viewport) | FrameTiming U59, root U66 | Medium — **fixed, §12.13** |
-| F27 | Sync and geometry outside nominal: HSync 52 clocks (3.6 µs), VSync 33 lines (≈2.1 ms), line length 917 clocks for both NTSC and PAL, and the window at X 40–360 is at the far left of the visible line | FrameTiming, ViewPort | Medium (check intent) |
+| F27 | Sync and geometry outside nominal: HSync 52 clocks (3.6 µs), VSync 33 lines (≈2.1 ms), line length 917 clocks for both NTSC and PAL, and the window at X 40–360 is at the far left of the visible line | FrameTiming, ViewPort | Medium — **fixed (line length kept), §12.15** |
 | F28 | `~{Border}` is inverted (U69 NAND, then U127 inverter): it is asserted whenever another source is active. Harmless, because U68 gives the border code when no input is active | FrameTiming U69/U127 | Low |
 
 **Checked and correct:**
@@ -701,7 +701,7 @@ Backup of every sheet and the project file: `.konnect/rollback/pre-F16-20261212-
 | C87 10 nF (0603), new | U162 decoupling, +5V to GND |
 | J1 pin labels | `HSync` → `~{HSyncOut}`, `VSync` → `~{VSyncOut}` |
 
-**Output.** The connector carries separate syncs, both negative-going: H about 3.6 µs (X 820–872) and V from `~{ResetY}` to Y5. The HCT input threshold accepts LS levels. The buffer adds about 15–20 ns, the same on both sync lines, and nothing else is loaded by J1. A TV or SCART input needs composite sync, which is the AND of the two signals (low when either is low). That is not fitted. J1 pins 17 and 19 are unused (no-connect), so composite sync could go on pin 17 using a spare AND gate if wanted. Sync widths and geometry are still those in F27.
+**Output.** The connector carries separate syncs, both negative-going: H 4.75 µs (X 597–664) and V 3 lines (the last line and lines 0–1; see §12.15, originally about 3.6 µs at X 820–872 and `~{ResetY}` to Y5). The HCT input threshold accepts LS levels. The buffer adds about 15–20 ns, the same on both sync lines, and nothing else is loaded by J1. A TV or SCART input needs composite sync, which is the AND of the two signals (low when either is low). That is not fitted. J1 pins 17 and 19 are unused (no-connect), so composite sync could go on pin 17 using a spare AND gate if wanted. Sync widths and geometry were changed by F27 (§12.15).
 
 **Checks.**
 - **Netlist:** `~{HSync}` and `~{VSync}` now each include a U162 input. J1-7 is `R28–J1` and J1-9 is `R29–J1`. The old single-node `/HSync` and `/VSync` nets are gone.
@@ -1007,3 +1007,83 @@ The VSync and VBlank resets (`~Y2`, `~Y5` through U127B/F) are single counter bi
 - **Netlist:** U183 pins 4/5/12/13 on `~{HSet}`, `~{HBSet}`, `~{ResetX}`, `~{ResetY}`; pins 2/7/10/15 on `~{HSetR}`, `~{HBSetR}`, `~{ResetXR}`, `~{ResetYR}`; pin 9 `14M`, pin 1 +5V. U59 pins 1/5/13 and U66 pins 1/5/13 on the registered nets. U129 pin 8 and U65 pin 8 drive only U183.
 - **ERC:** 248 items, 20 errors, unchanged; the edit added none.
 - **Render:** checked. A first placement put U183 D0 on the `VSource2` wire; it was moved clear before the checks above.
+
+### 12.14 F26: already fixed in commit fd052d1 (checked 2026-12-14)
+
+No schematic change. Commit fd052d1 ("prevent floating ram page register", 2026-12-12) renamed the labels on U122 Q0/Q1 from `C0`/`C1` to `C4`/`C5`, which is the fix proposed in §12.2.
+
+**Checks.**
+- **Sheet:** U121 Q0–Q3 carry `C0`–`C3` and TC carries `CC`, which clocks U122. U122 Q0/Q1 carry `C4`/`C5`; Q2, Q3 and TC have no-connect flags.
+- **ERC:** the two `pin_to_pin` errors between U121 and U122 pins 13 and 14 are gone.
+
+**Correction to §12.2 (netlist gap).** The DragonInterface parts are not missing through a broken symbol instance. Their instance paths match the sheet (`/6c4ef05c…/f34f9fb0…`, page 13). Every part on the sheet (IC26, PL7, NT49, U107–U109, U116, U117, U120–U126) is marked `on_board no`, so kicad-cli leaves them out of the netlist on purpose. The sheet is drawn as the plug-in host module, like the register module on ControlRegisters (§12.10).
+
+**Still open on this sheet (design intent needed, not changed).**
+- **IC26 CA1 (`~{VP}`) and CB2 (`~{RP}`):** these labels exist only on this sheet and have no driver.
+- **`~{BitmapRead}`:** U108E/U120A still gate `ActiveAddress` with it. Since F23 it opens at X = 33 instead of X = 37. That affects only this module's address/data latches, not the main board.
+
+The two IC26 `pin_not_driven` errors stay until those are decided.
+
+**Follow-up (2026-12-14): U121/U122 `~MR` tied high.** The undriven local label `~{MR}` on U121 pin 1 and U122 pin 1 was replaced by +5V power symbols on each pin, so the counter now runs freely. Backup: `.konnect/rollback/pre-F26mr-20261214-162855/`. The counter outputs `C0`–`C5` and `CC` are still unused. It looks like the "safe iDMA window" counter that the sheet's text box describes as still to be proved; the F19 arbiter on BitmapMemory now does that job. U122 is clocked from U121 TC (`CC`), the ripple pattern F15 removed from the position counters. That is worth changing (CP = `14M`, CEP/CET = `CC`) if the counter is ever used. ERC: the U121 `pin_not_driven` error is gone (247 items, 19 errors), and nothing was added. Render checked.
+
+### 12.15 Applied: F27, sync widths and picture centring (2026-12-14)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F27-20261214-165947/`. Changed sheet: `FrameTiming.kicad_sch`.
+
+**Decisions.** Move the blanking so the picture is centred (the viewport window stays at X 40–360). Keep 917 clocks a line for both NTSC and PAL. Make VSync 3 lines.
+
+**Horizontal.** HSync and HBlank no longer end at the X wrap. Each latch now has its own end decode, so `~{ResetX}` is no longer used on this sheet.
+
+| Signal | Set decode | Reset decode | Active (after the U183 register) | Width |
+|---|---|---|---|---|
+| HBlank | U65B: X6·~X7·~X8·X9 (first true at 576) | U184B 74LS20: X9·X7·X6·X5 (736) | X 577–736 | 160 clocks, 11.17 µs |
+| HSync | U129A 74LS30: X2·X4·X6·~X7·~X8·X9 (596) | U184A 74LS20: X9·X7·X4·X3 (664) | X 597–664 | 68 clocks, 4.75 µs |
+
+- **Porches:** front 20 clocks (1.40 µs), back 72 clocks (5.03 µs).
+- **Centring:** the active line is X 737–576 through the wrap, 757 clocks, centred at X ≈ 199. The window centre is X 200.
+- **Decode glitches:** these are partial decodes. A simulation over 0–916 shows each is first true at the value above. The set and reset decodes never overlap. Any later repeats fall while the latch is already in that state. U183 registers all four inputs, so glitches cannot reach the latches (§12.13).
+- **Inverters:** U127B and U127F, which used to give `~Y2`/`~Y5`, now give `~{X7}` and `~{X8}` for U65B. U127A/D still give the inverted X7/X8 for U129A.
+
+**Register.** U183 is now a 74F174 (six flip-flops; was 74F175), CP = `14M`, `~Mr` = +5V.
+
+| D | Q | Feeds |
+|---|---|---|
+| `~{HSet}` | `~{HSetR}` | U59B pin 5 (HSync set) |
+| `~{HSEnd}` | `~{HSEndR}` | U59A pin 1 (HSync reset) |
+| `~{HBSet}` | `~{HBSetR}` | U66B pin 5 (HBlank set) |
+| `~{HBEnd}` | `~{HBEndR}` | U66A pin 1 (HBlank reset) |
+| `~{ResetY}` | `~{ResetYR}` | VSync/VBlank set, and the reset gates below |
+| D5 tied to D4 | Q5 no-connect | spare |
+
+Worst-case D setup: `~{HSet}` ≈ 65 ns (unchanged), `~{HBSet}` ≈ 60 ns (LS04 + LS20), `~{HSEnd}`/`~{HBEnd}` ≈ 45 ns. All are within the 70 ns clock.
+
+**Vertical.**
+- **VSync:** now reset by Y1 (it was `~Y2`). It is active on the last line and lines 0 and 1, which is 3 lines.
+- **VBlank:** still reset by Y5, 33 lines (the last line and lines 0–31).
+- **Race fixed.** On the last line (PAL 311; NTSC 261, which has Y2 set), the old `~Y2`/`~Y5` reset inputs were already active while `~{ResetYR}` held the set input active. Both NAND inputs were low and the latch output was undefined when the set was released. The resets are now gated with new U186 74LS00:
+  - U186A = NAND(`~{ResetYR}`, Y1) → U59C pin 9.
+  - U186B = NAND(`~{ResetYR}`, Y5) → U66C pin 9.
+  - This means a reset cannot be active while the set is.
+- **Simulation:** checked for NTSC (262 lines) and PAL (312 lines), with no set/reset conflict.
+- **Output path:** the vertical outputs go one LS00 through U186 and two through the latch after Y changes. This is the same depth as the old U127 inverter path.
+
+**F17/F18 ordering restored.** The row logic on AddressReguster assumes HSync ends before the X wrap, while Y still shows the current line (U102 clocked at the end of HSync, `~VHold` from `~VCountEnable`). Commit 0c7c0c1 and F25 had moved the end of HSync to the wrap or later. It now ends at X 664.
+
+**Side effect (cosmetic).** The vertical sync and blank edges follow Y, which changes at the X wrap. The wrap is now in the active line, to the right of the picture window. The first and last blanked lines therefore start or stop part-way along a line, in the right border. TVs ignore this.
+
+**Not changed.**
+- **NTSC line length:** stays at 917 clocks (nominal is 910). The line rate is 15.61 kHz, 0.8 % fast, which is within TV lock range.
+- **Top-left sheet note and text box:** updated afterwards (same day, backup `.konnect/rollback/pre-F27notes-20261214-190144/`) to the new values, in X counter positions instead of the old half counts.
+
+**New parts.** U184 74LS20 (unit C power), U186 74LS00 (C/D are spares with their inputs tied to GND and their outputs no-connect; unit E is power), and C100/C101 100nF decoupling for them.
+
+**Checks.**
+- **Netlist:** U183 pins 3/4/6/11/13 carry `~{HSet}`/`~{HSEnd}`/`~{HBSet}`/`~{HBEnd}`/`~{ResetY}`, pin 14 is tied to 13, pins 2/5/7/10/12 carry the R nets, and pin 15 is unconnected.
+  - U184: pins 1/2/4/5 X9/X7/X4/X3, pins 9/10/12/13 X9/X7/X6/X5.
+  - U186: pins 3 and 6 go to U59 pin 9 and U66 pin 9.
+  - U65B: X6, `~{X7}`, `~{X8}`, X9.
+  - U129A: X2, X4, X6, X9, X9, and the U127A/D outputs.
+  - U59 pins 1/13 and U66 pin 1 are on `~{HSEndR}`, `~{ResetYR}` and `~{HBEndR}`.
+- **ERC:** 247 items, 19 errors, unchanged; the edit added none.
+  - A first run reported extra errors. The rewritten sheet note had raw line breaks inside its string, and kicad-cli then silently skipped every item after it in the file, although the netlist export still read them. The note now uses `\n`.
+- **Render:** checked. U127B/F were moved under J44 to clear U129A, and U186C/D and the U184C/U186E labels were moved clear of the text box and U69A.

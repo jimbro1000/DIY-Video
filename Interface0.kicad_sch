@@ -10240,16 +10240,6 @@
 		)
 		(uuid "317331e1-b8c4-479b-a102-678aad216e12")
 	)
-	(label "~{MR}"
-		(at 189.23 52.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "34101025-9998-48a8-9edc-e37d8150443f")
-	)
 	(label "XD0"
 		(at 128.27 80.01 0)
 		(effects
@@ -10319,16 +10309,6 @@
 			(justify right bottom)
 		)
 		(uuid "405b94be-3e29-444c-b5e8-b55ecc7d459f")
-	)
-	(label "~{MR}"
-		(at 148.59 52.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "411338cb-f449-4c7d-920e-ff9d26cdace3")
 	)
 	(label "D6"
 		(at 198.12 95.25 0)
@@ -19179,6 +19159,162 @@
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/f34f9fb0-9ed6-4c30-921f-18e4206d4b55"
 					(reference "U109")
 					(unit 3)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:+5V")
+		(at 148.59 52.07 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0052d85-b6ac-4b7d-8552-e237ed3bead9")
+		(property "Reference" "#PWR0608"
+			(at 152.4 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 143.51 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 148.59 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d35b5ebc-4db0-41bf-83c2-b67a24e5a1f4")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/f34f9fb0-9ed6-4c30-921f-18e4206d4b55"
+					(reference "#PWR0608")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:+5V")
+		(at 189.23 52.07 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5941a2a5-b9d7-4435-8a58-f8dd4e935b10")
+		(property "Reference" "#PWR0609"
+			(at 193.04 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 184.15 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 189.23 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 189.23 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 189.23 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d00179de-fe6a-41c6-bd92-588ba90c5581")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/f34f9fb0-9ed6-4c30-921f-18e4206d4b55"
+					(reference "#PWR0609")
+					(unit 1)
 				)
 			)
 		)
