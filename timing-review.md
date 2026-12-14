@@ -585,7 +585,7 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F24 | PAL vertical window is 210 lines (72–282), not 200. At 8 bpp / CPP 0 that is 33,600 bytes, so the bottom 5 rows wrap to the start of RAM | ViewPort U16 | Medium — **fixed, §12.12** |
 | F25 | Sync and blank are SR latches set and reset from unregistered partial decodes (the F10 pattern, which §8 fixed only for the viewport) | FrameTiming U59, root U66 | Medium — **fixed, §12.13** |
 | F27 | Sync and geometry outside nominal: HSync 52 clocks (3.6 µs), VSync 33 lines (≈2.1 ms), line length 917 clocks for both NTSC and PAL, and the window at X 40–360 is at the far left of the visible line | FrameTiming, ViewPort | Medium — **fixed (line length kept), §12.15** |
-| F28 | `~{Border}` is inverted (U69 NAND, then U127 inverter): it is asserted whenever another source is active. Harmless, because U68 gives the border code when no input is active | FrameTiming U69/U127 | Low |
+| F28 | `~{Border}` is inverted (U69 NAND, then U127 inverter): it is asserted whenever another source is active. Harmless, because U68 gives the border code when no input is active | FrameTiming U69/U127 | Low — **fixed, §12.16** |
 
 **Checked and correct:**
 - Pixel mux bit mapping in all modes: MSB-first, U33–U41.
@@ -1087,3 +1087,21 @@ Worst-case D setup: `~{HSet}` ≈ 65 ns (unchanged), `~{HBSet}` ≈ 60 ns (LS04 
 - **ERC:** 247 items, 19 errors, unchanged; the edit added none.
   - A first run reported extra errors. The rewritten sheet note had raw line breaks inside its string, and kicad-cli then silently skipped every item after it in the file, although the netlist export still read them. The note now uses `\n`.
 - **Render:** checked. U127B/F were moved under J44 to clear U129A, and U186C/D and the U184C/U186E labels were moved clear of the text box and U69A.
+
+### 12.16 Applied: F28, `~{Border}` polarity (2026-12-14)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F28-20261214-192712/`. Changed sheet: `FrameTiming.kicad_sch`.
+
+**Fault.** U69A (74LS30) is the NAND of the seven active-low source selects (`~{External}`, `~{Blank}`, `~{Sprite}`, `~{HCountEnable}`, `~{Tile}`, `~{VSync}`, `~{HSync}`). Its output is low only when all of them are high, which means no other source is active. That is already `~{Border}`. U127C then inverted it again, so `~{Border}` was low whenever any other source was active.
+
+**Change.** U69A pin 8 now drives the `~{Border}` global label directly. U127C is moved to the spare row at the bottom of the sheet, with its input on GND and its output no-connect.
+
+**Effect.**
+- **U68 (74LS148):** no change in output. With `~EI` low, the encoder gives the same code (the Border code) for "only I0 active" and "no input active". That is why the fault was harmless here. U68 GS and EO are unused.
+- **J15 pin 1 (ViewportOutput) and J98 pin 1 (RegisterIO):** these now see the correct polarity, low only during border. Anything off-board that used the old polarity must be inverted.
+- **Timing:** one LS04 less in the path, so `~{Border}` arrives about 15 ns earlier.
+
+**Checks.**
+- **Netlist:** the `~{Border}` net is U69 pin 8, U68 pin 10, J15 pin 1 and J98 pin 1. U127 pin 5 is on GND and pin 6 is unconnected.
+- **ERC:** 247 items, unchanged; the edit added none.
+- **Render:** checked.

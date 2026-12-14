@@ -5994,16 +5994,7 @@
 		)
 		(uuid "5238363e-e2d7-4877-bd76-db33413d3f16")
 	)
-	(wire
-		(pts
-			(xy 148.59 172.72) (xy 151.13 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5800b99d-558e-4800-800f-f255d5130045")
-	)
+	
 	(bus
 		(pts
 			(xy 63.5 68.58) (xy 63.5 71.12)
@@ -6364,16 +6355,7 @@
 		)
 		(uuid "914e21d5-16d8-47f9-8d09-e828a6c6afbd")
 	)
-	(wire
-		(pts
-			(xy 130.81 172.72) (xy 133.35 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91d2d6a3-5336-49e5-a90e-d900a5d6aa25")
-	)
+	
 	(bus
 		(pts
 			(xy 63.5 39.37) (xy 63.5 41.91)
@@ -10486,7 +10468,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS04")
-		(at 140.97 172.72 0)
+		(at 66.04 190.5 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10497,7 +10479,7 @@
 		(fields_autoplaced yes)
 		(uuid "8721525b-1519-4948-afd6-467f927bd42e")
 		(property "Reference" "U127"
-			(at 140.97 163.83 0)
+			(at 66.04 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10507,7 +10489,7 @@
 			)
 		)
 		(property "Value" "74LS04"
-			(at 140.97 166.37 0)
+			(at 66.04 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10517,7 +10499,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 140.97 172.72 0)
+			(at 66.04 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10528,7 +10510,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS04"
-			(at 140.97 172.72 0)
+			(at 66.04 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10539,7 +10521,7 @@
 			)
 		)
 		(property "Description" "Hex Inverter"
-			(at 140.97 172.72 0)
+			(at 66.04 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15899,6 +15881,108 @@
 			(project "DIY-Video"
 				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/32ecab94-64d1-4cdc-8096-e62e0271f1d6"
 					(reference "#PWR0619")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 172.72) (xy 151.13 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c3f5f77-9084-4119-8fa3-f3038fd89ffd")
+	)
+	(wire
+		(pts
+			(xy 55.88 190.5) (xy 58.42 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efaff6cd-0c2c-46b9-96ab-b7c30ac05bdb")
+	)
+	(no_connect
+		(at 73.66 190.5)
+		(uuid "6992ddee-66b4-42c4-afd9-ddfc5b4c203f")
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 55.88 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2e17c9f6-ecd6-4753-9856-c46ff6194a7d")
+		(property "Reference" "#PWR0620"
+			(at 55.88 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 55.88 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 55.88 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 55.88 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dbf40ba4-9132-43ff-b562-acd507fcd076")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/32ecab94-64d1-4cdc-8096-e62e0271f1d6"
+					(reference "#PWR0620")
 					(unit 1)
 				)
 			)
