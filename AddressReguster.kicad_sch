@@ -5563,7 +5563,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -5613,7 +5613,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -9915,7 +9915,7 @@
 		(fields_autoplaced yes)
 		(uuid "1b295d5d-3b52-41bc-9ae7-07d62d2c2500")
 		(property "Reference" "C55"
-			(at 109.22 220.9862 0)
+			(at 109.22 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9926,7 +9926,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 109.22 223.5262 0)
+			(at 109.22 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10490,7 +10490,7 @@
 		(fields_autoplaced yes)
 		(uuid "27bf251c-9f8f-4390-8529-d9f60f0fb798")
 		(property "Reference" "C59"
-			(at 149.86 220.9862 0)
+			(at 149.86 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10501,7 +10501,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 149.86 223.5262 0)
+			(at 149.86 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11347,7 +11347,7 @@
 		(fields_autoplaced yes)
 		(uuid "4cb2a659-97f5-46b3-ab93-73a33ade3e47")
 		(property "Reference" "C51"
-			(at 68.58 220.9862 0)
+			(at 68.58 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11358,7 +11358,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 68.58 223.5262 0)
+			(at 68.58 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13373,7 +13373,7 @@
 		(fields_autoplaced yes)
 		(uuid "8d7e57d2-27d5-4178-ae03-0dd41730e485")
 		(property "Reference" "C60"
-			(at 160.02 220.9862 0)
+			(at 160.02 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13384,7 +13384,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 160.02 223.5262 0)
+			(at 160.02 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13648,7 +13648,7 @@
 		(fields_autoplaced yes)
 		(uuid "94655494-c658-4518-8cf1-bcc6e6f13ef4")
 		(property "Reference" "C57"
-			(at 129.54 220.9862 0)
+			(at 129.54 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13659,7 +13659,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 129.54 223.5262 0)
+			(at 129.54 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13808,7 +13808,7 @@
 		(fields_autoplaced yes)
 		(uuid "95d6a98b-c49d-4a97-bcfc-4a5d7db1f17f")
 		(property "Reference" "C56"
-			(at 119.38 220.9862 0)
+			(at 119.38 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13819,7 +13819,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 119.38 223.5262 0)
+			(at 119.38 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14312,7 +14312,7 @@
 		(fields_autoplaced yes)
 		(uuid "ab1749ab-be34-44c7-94e7-2693f018e14d")
 		(property "Reference" "C52"
-			(at 78.74 220.9862 0)
+			(at 78.74 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14323,7 +14323,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 78.74 223.5262 0)
+			(at 78.74 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14917,7 +14917,7 @@
 		(fields_autoplaced yes)
 		(uuid "b24665cc-d107-4804-a159-f5d81ff40e79")
 		(property "Reference" "C58"
-			(at 139.7 220.9862 0)
+			(at 139.7 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14928,7 +14928,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 139.7 223.5262 0)
+			(at 139.7 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15760,7 +15760,7 @@
 		(fields_autoplaced yes)
 		(uuid "dda9ad16-4c88-4de3-b46e-9ef2e152b83c")
 		(property "Reference" "C61"
-			(at 170.18 220.9862 0)
+			(at 170.18 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15771,7 +15771,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 170.18 223.5262 0)
+			(at 170.18 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16113,7 +16113,7 @@
 		(fields_autoplaced yes)
 		(uuid "edee4eb2-cbcc-4b13-bfac-ed940fb7b1cb")
 		(property "Reference" "C54"
-			(at 99.06 220.9862 0)
+			(at 99.06 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16124,7 +16124,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 99.06 223.5262 0)
+			(at 99.06 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16781,7 +16781,7 @@
 		(fields_autoplaced yes)
 		(uuid "fdf0039f-3f49-4c0d-89f5-e135deee6177")
 		(property "Reference" "C53"
-			(at 88.9 220.9862 0)
+			(at 88.9 220.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16792,7 +16792,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 88.9 223.5262 0)
+			(at 88.9 223.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -581,7 +581,7 @@ U60 (4053) chose between XRGB and ISource on V0 alone. HSync and Blank therefore
 | F21 | Palette switching is too slow for 2-clock (140 ns) pixels, and the unregistered `SelPalette` bus glitches the 238 decode | PaletteMultiplexer U158 → U62/U63 → CD4066 | High (palette modes at CPP 0) — **fixed, §12.9** |
 | F22 | Host page bits are undriven: `PageSize0/1` and `PagedA13/14` on ControlRegisters are not joined to the J63 register nets, so `Page13`/`Page14` sit high and the host reaches only the top 8 KB | ControlRegisters U90, U25 | High — **fixed, §12.10** |
 | F26 | U121 Q0/Q1 and U122 Q0/Q1 both drive the labels `C0`/`C1` (two LS163 outputs shorted) | DragonInterface (`Interface0.kicad_sch`) | High |
-| F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium |
+| F23 | Text mode: the first character of each line is captured before the font ROM output is valid | AlphaGenerator U138 vs the viewport fetch window | Medium — **fixed, §12.11** |
 | F24 | PAL vertical window is 210 lines (72–282), not 200. At 8 bpp / CPP 0 that is 33,600 bytes, so the bottom 5 rows wrap to the start of RAM | ViewPort U16 | Medium |
 | F25 | Sync and blank are SR latches set and reset from unregistered partial decodes (the F10 pattern, which §8 fixed only for the viewport) | FrameTiming U59, root U66 | Medium |
 | F27 | Sync and geometry outside nominal: HSync 52 clocks (3.6 µs), VSync 33 lines (≈2.1 ms), line length 917 clocks for both NTSC and PAL, and the window at X 40–360 is at the far left of the visible line | FrameTiming, ViewPort | Medium (check intent) |
@@ -917,3 +917,39 @@ So `Page13` = (`~PageSize0`·A13) + (`PageSize0`·`PagedA13`), and `Page14` like
 - **ERC:** 22 errors, unchanged and all pre-existing. 320 items in total, down from 324: four `isolated_pin_label` warnings are gone. The pull-downs added nothing.
 - **Pull-downs:** R30–R33 pin 1 are on `PageSize0`, `PageSize1`, `PagedA13` and `PagedA14`, and pin 2 is on GND. U76 pins 3, 11 and 13 are on GND.
 - **Render:** checked. The red F22 note is below the module gate grid.
+
+### 12.11 Applied: F23, font ROM timing in text mode (2026-12-14)
+
+Backup of every sheet and the project file: `.konnect/rollback/pre-F23-20261214-150646/`. Changed sheets: `viewport.kicad_sch` (ViewPort), `BitmapPixelCounter.kicad_sch`, `alpha.kicad_sch` (AlphaGenerator) and `bitmapMemory.kicad_sch` (label type only). The fitted font ROM is a 120 ns part.
+
+**Second fault, found while fixing F23 (F19 interaction).** In text mode a host slot inside the window puts the host's byte on `BD` for one clock. `BD` addresses the font ROM directly, so the ROM output is disturbed and needs a full access time to recover. A slot that ends within the ROM access time before a U30 load edge gives a wrong glyph row: text-mode snow. The F19 model checked only the direct RAM → U30 path, which is correct in graphics modes.
+
+**Fix.**
+
+| Sheet | Part / pin | Change |
+|---|---|---|
+| AlphaGenerator | U182 74F377 (new), C98 100nF | Font address latch. D = `BD0`–`BD7`, Q = `FD0`–`FD7` → U138 A3–A10 (same bit mapping as before). CP = `14M`, `~E` = `HSlot`: it loads on every edge except the one that ends a host slot, so host data never reaches the ROM address |
+| BitmapMemory | `HSlot` labels | Local → global (output at U173.10), so AlphaGenerator can use it |
+| ViewPort | U113 pin 1 | X2 → +5V. The fetch decode is X5·¬X7·¬X8·¬X9, so `~{BitmapRead}` goes low at X = 33 instead of X = 37 |
+| ViewPort | U114D (was spare), U154 D3/Q3 (was GND / unconnected) | `~{FetchLateD}` = NAND(`FetchSR`, X2), with `FetchSR` the active-high fetch latch (U114 pin 6). U154 registers it on `14M`: global `~{FetchLate}` goes low at X = 37, where `~{BitmapRead}` used to |
+| BitmapPixelCounter | U172A pin 2 | `~{BitmapRead}` → `~{FetchLate}`. `FetchPre` = NOR(`~{FetchLate}`, `LoadEnable`). The later X2 pulses of `~{FetchLate}` fall inside the load window and are masked by `LoadEnable` |
+
+**Why the review's suggested fix alone was not enough.** Opening the window 4 clocks earlier with `~{BitmapRead}` still feeding U172A would also block host slots for those 4 clocks. The F19 worst-case latency would grow from 6 to about 10 clocks (≈ 750 ns), past the ≈ 560 ns of E high. `~{FetchLate}` keeps `FetchPre` exactly as it was, so host latency and the cycle model of §12.8 are unchanged.
+
+**Timing (worst case, data sheet maximums).**
+- **`~{FetchLate}` path:** X2 27 + LS00 15 + LS175 setup 20 ≈ 62 ns, against 70.
+- **Window open to `BD` valid:** LS175 30 + F32 6 + LS08 20 (RAM `~OE`) + RAM 6 + F245 7 ≈ 69 ns. U182 may miss `BD` at the first edge (X = 34) and take it at the next (X = 35).
+- **Latch to U30:** F377 9 + ROM 120 + LS157 27 + LS377 setup 20 ≈ 176 ns.
+- **First character:** U30's protected pre-window load is at the end of X = 38. From the latch edge that is 280–350 ns, giving 104–174 ns of margin. The worst case is a host slot in X = 34 after a missed first edge: the latch then takes character 0 at the start of X = 36, leaving 210 ns, still 34 ns of margin. A 200 ns ROM would fail that rare case; 150 ns or faster is needed.
+- **Later characters:** the latch follows the address counter one clock later, and a host slot delays it by at most one more clock. That leaves at least 14 clocks of the 16-clock text byte period.
+- **After a slot:** the latch skips the edge that ends the slot and then reloads. The display address returns in ≈ 44 ns (§12.8 path with F377 setup), so the reload is always valid. Because the display address does not change across a slot, `FD` normally does not change at all.
+
+**Side effects.**
+- `~{BitmapRead}` (also `~{HFetchEnable}` at J7-5) is now low from X = 33. In graphics modes the extra clocks are only BLANKLD loads of blank data, as before.
+- **Split-board build:** `HSlot` and `14M` reach AlphaGenerator as global labels. J107-7 is free for `HSlot`; `14M` needs a connector pin.
+- U114D was spare, drawn off the A4 page with no-connect flags on all three pins. It is now used and moved onto the page. U114C and U115D are still spare and still off the page.
+
+**Checks.**
+- **Netlist:** U113.1 on +5V. U114.12 and U114.6 on `/ViewPort/FetchSR`, U114.13 on X2, U114.11 and U154.13 on `~{FetchLateD}`. U154.15 and U172.2 on `~{FetchLate}`, U154.10 still on `~{BitmapRead}`. U182 D0–D7 on `BD0`–`BD7`, Q0–Q7 on `FD0`–`FD7`, pin 1 `HSlot`, pin 11 `14M`. U138 A3–A10 on `FD0`–`FD7`.
+- **ERC:** 26 errors, the same as the committed state (HEAD) and all pre-existing. One new warning: `lib_symbol_mismatch` on C98, which every other `C_Small` on the project already has.
+- **Render:** ViewPort and AlphaGenerator checked.

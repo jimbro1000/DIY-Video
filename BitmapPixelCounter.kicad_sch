@@ -5310,7 +5310,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -5360,7 +5360,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -8048,7 +8048,7 @@
 			)
 		)
 	)
-	(global_label "~{BitmapRead}"
+	(global_label "~{FetchLate}"
 		(shape input)
 		(at 368.3 99.06 180)
 		(effects
@@ -8844,7 +8844,7 @@
 		(fields_autoplaced yes)
 		(uuid "159c97e4-402e-4f8b-bc08-bf4aa08f9eda")
 		(property "Reference" "C36"
-			(at 110.49 176.5362 0)
+			(at 110.49 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8855,7 +8855,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 110.49 179.0762 0)
+			(at 110.49 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9041,7 +9041,7 @@
 		(fields_autoplaced yes)
 		(uuid "190005eb-86ac-43b8-b671-eb47cb867246")
 		(property "Reference" "C34"
-			(at 90.17 176.5362 0)
+			(at 90.17 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9052,7 +9052,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 90.17 179.0762 0)
+			(at 90.17 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9974,7 +9974,7 @@
 		(fields_autoplaced yes)
 		(uuid "268afdb6-8d32-486d-b8a6-4178cd2e0711")
 		(property "Reference" "C35"
-			(at 100.33 176.5362 0)
+			(at 100.33 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9985,7 +9985,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 100.33 179.0762 0)
+			(at 100.33 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10249,7 +10249,7 @@
 		(fields_autoplaced yes)
 		(uuid "2a9d19b1-8321-492b-803b-dec78c83e2b8")
 		(property "Reference" "C76"
-			(at 130.81 176.5362 0)
+			(at 130.81 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10260,7 +10260,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 130.81 179.0762 0)
+			(at 130.81 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14410,7 +14410,7 @@
 		(fields_autoplaced yes)
 		(uuid "9cbd1081-77d0-4f69-b84b-5482c7af4ea5")
 		(property "Reference" "C37"
-			(at 120.65 176.5362 0)
+			(at 120.65 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14421,7 +14421,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 120.65 179.0762 0)
+			(at 120.65 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14993,7 +14993,7 @@
 		(fields_autoplaced yes)
 		(uuid "a85f02c1-3271-44d3-9612-9001d7437f5d")
 		(property "Reference" "C78"
-			(at 151.13 176.5362 0)
+			(at 151.13 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15004,7 +15004,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 151.13 179.0762 0)
+			(at 151.13 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15465,7 +15465,7 @@
 		(fields_autoplaced yes)
 		(uuid "b5235fa9-dc2d-4e03-81dd-50e5fd306c80")
 		(property "Reference" "C77"
-			(at 140.97 176.5362 0)
+			(at 140.97 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15476,7 +15476,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 140.97 179.0762 0)
+			(at 140.97 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15944,7 +15944,7 @@
 		(fields_autoplaced yes)
 		(uuid "ca6436a6-40de-4505-953a-9f07ed175d83")
 		(property "Reference" "C33"
-			(at 80.01 176.5362 0)
+			(at 80.01 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15955,7 +15955,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 80.01 179.0762 0)
+			(at 80.01 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17651,7 +17651,7 @@
 		(fields_autoplaced yes)
 		(uuid "f4f1c4ed-1bef-4f3d-b6ce-79bb4754c030")
 		(property "Reference" "C79"
-			(at 161.29 176.5362 0)
+			(at 161.29 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17662,7 +17662,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 161.29 179.0762 0)
+			(at 161.29 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

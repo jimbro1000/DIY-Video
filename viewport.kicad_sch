@@ -6072,7 +6072,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -6122,7 +6122,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -6424,6 +6424,18 @@
 			)
 			(embedded_fonts no)
 		)
+	)
+	(text "F23 (timing-review.md §12.11): U113 pin 1 is +5V (was X2), so the fetch\nwindow (~{BitmapRead}) opens at X = 32, 4 clocks earlier: font ROM\ntime for the first character of each line.\nU114D: ~{FetchLateD} = NAND(FetchSR, X2). U154 D3/Q3 registers it on 14M:\n~{FetchLate} goes low at X = 37, where ~{BitmapRead} used to start. It\nreplaces ~{BitmapRead} at BitmapPixelCounter U172A; its later X2 pulses\nare masked there by LoadEnable, so F19 host-slot blocking is unchanged."
+		(exclude_from_sim no)
+		(at 137.16 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "e3273cf9-3522-41f0-832f-37124e4309a6")
 	)
 	(text_box "OPTION B (timing-review.md §8): U154 74LS175 registers the U115 window flags on 14M\\n(HCE/HLE/HFE_RAW -> ~HCountEnable / ~HLoadEnable / ~HFetchEnable). Removes decode glitches and\\naligns all window edges to one 14M edge (adds one clock of latency to all three equally).\\nOPEN: viewport board has no 14M pin (J43 is Power only) - backplane must provide it."
 		(exclude_from_sim no)
@@ -6734,10 +6746,6 @@
 		(uuid "1dc8d890-c327-4e8b-9ffb-5b112486b069")
 	)
 	(no_connect
-		(at 309.88 78.74)
-		(uuid "1ea00ac8-b01a-47c6-9b40-ce207541496d")
-	)
-	(no_connect
 		(at 22.86 81.28)
 		(uuid "25d4c577-7a66-448a-959b-4e71b308e771")
 	)
@@ -6782,16 +6790,8 @@
 		(uuid "a6a5fbf0-5b5e-4a98-8d9f-3126c167b0ee")
 	)
 	(no_connect
-		(at 176.53 44.45)
-		(uuid "a754451e-e8a6-423e-a0ff-fc5c665e4494")
-	)
-	(no_connect
 		(at 323.85 134.62)
 		(uuid "b6b66ded-30be-49a6-a677-6637f499d9fd")
-	)
-	(no_connect
-		(at 325.12 81.28)
-		(uuid "bcdfb923-5c36-4ce3-8a1b-9d0d36991e93")
 	)
 	(no_connect
 		(at 334.01 96.52)
@@ -6824,10 +6824,6 @@
 	(no_connect
 		(at 308.61 101.6)
 		(uuid "eadb1ea8-f722-4b30-b749-b20261351628")
-	)
-	(no_connect
-		(at 309.88 83.82)
-		(uuid "f88cb28a-2b36-4abd-8451-2962147f3c9a")
 	)
 	(bus_entry
 		(at 16.51 29.21)
@@ -7400,6 +7396,16 @@
 		)
 		(uuid "29b1f660-53f5-4e81-96fc-8cf806c88c7b")
 	)
+	(wire
+		(pts
+			(xy 176.53 44.45) (xy 186.69 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b345f2c-3bdd-4f40-86a0-7bb857f961c9")
+	)
 	(bus
 		(pts
 			(xy 16.51 60.96) (xy 16.51 63.5)
@@ -7932,7 +7938,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 39.37) (xy 179.07 50.8)
+			(xy 179.07 39.37) (xy 179.07 41.91)
 		)
 		(stroke
 			(width 0)
@@ -8670,6 +8676,16 @@
 		)
 		(uuid "10482ecf-e167-4cee-8172-621393a42039")
 	)
+	(label "~{FetchLateD}"
+		(at 151.13 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1371209f-b61c-4f6d-91f3-5264b7929701")
+	)
 	(label "Y3"
 		(at 48.26 144.78 180)
 		(effects
@@ -8729,6 +8745,16 @@
 			(justify right bottom)
 		)
 		(uuid "1f47da07-9865-4079-bff2-3cb8184c1b88")
+	)
+	(label "FetchSR"
+		(at 80.01 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22d1f81e-1c8b-44e1-aaf4-f811aba5895c")
 	)
 	(label "~{Y8}"
 		(at 48.26 152.4 180)
@@ -8939,16 +8965,6 @@
 			(justify right bottom)
 		)
 		(uuid "713b0a68-8a16-4873-b29c-727c3a8170a6")
-	)
-	(label "X2"
-		(at 44.45 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "73458d1a-20a6-495a-a571-5ada2cde82d0")
 	)
 	(label "X6"
 		(at 44.45 24.13 180)
@@ -9300,6 +9316,16 @@
 		)
 		(uuid "bb3e8984-2305-4591-ab06-b1b91ed61bcd")
 	)
+	(label "X2"
+		(at 104.14 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bda72289-e9d1-450c-a060-4226f52b5132")
+	)
 	(label "Y6"
 		(at 19.05 168.91 180)
 		(effects
@@ -9309,6 +9335,16 @@
 			(justify right bottom)
 		)
 		(uuid "bed3c8a5-eef3-413f-a10c-631bd7abe5d6")
+	)
+	(label "~{FetchLateD}"
+		(at 119.38 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bef690b9-4741-4b57-a5b2-e254ca38bc7f")
 	)
 	(label "Y8"
 		(at 22.86 78.74 180)
@@ -9500,6 +9536,16 @@
 		)
 		(uuid "f84a021b-d175-4bce-9134-439143e1d484")
 	)
+	(label "FetchSR"
+		(at 104.14 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f98e8cc7-5951-4d81-98cc-a4db8fa3103a")
+	)
 	(label "X5"
 		(at 22.86 36.83 180)
 		(effects
@@ -9586,7 +9632,7 @@
 	)
 	(global_label "~{BitmapRead}"
 		(shape output)
-		(at 179.07 50.8 0)
+		(at 179.07 41.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9595,7 +9641,7 @@
 		)
 		(uuid "21ece47a-bef2-4827-9924-5ed68ca49ed2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 179.07 50.8 0)
+			(at 179.07 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9887,6 +9933,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "~{FetchLate}"
+		(shape output)
+		(at 186.69 44.45 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d32fff09-a9b3-471d-9f2b-d97a9dd9a252")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 186.69 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -10480,7 +10550,7 @@
 		(fields_autoplaced yes)
 		(uuid "1088e307-7031-4de2-8626-9258787f507d")
 		(property "Reference" "C13"
-			(at 125.73 208.2862 0)
+			(at 125.73 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10491,7 +10561,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 125.73 210.8262 0)
+			(at 125.73 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10706,6 +10776,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 44.45 106.68 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "170bb5ef-b75a-48d0-bcd5-ccfa21ba26af")
+		(property "Reference" "#PWR0597"
+			(at 48.26 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 40.894 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 44.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd0d6458-7668-494e-8023-c4295bfa0a6a")
+		)
+		(instances
+			(project "DIY-Video"
+				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/4023660c-3ec4-409a-be3a-58018e7d8eb1"
+					(reference "#PWR0597")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 143.51 186.69 0)
 		(unit 1)
@@ -10796,7 +10943,7 @@
 		(fields_autoplaced yes)
 		(uuid "193d0221-dfc1-419e-b4f7-5cba9c5386da")
 		(property "Reference" "C21"
-			(at 207.01 208.2862 0)
+			(at 207.01 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10807,7 +10954,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 207.01 210.8262 0)
+			(at 207.01 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10878,7 +11025,7 @@
 		(fields_autoplaced yes)
 		(uuid "1c76321d-909f-4b60-a454-bad703c3e072")
 		(property "Reference" "C17"
-			(at 166.37 208.2862 0)
+			(at 166.37 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10889,7 +11036,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 166.37 210.8262 0)
+			(at 166.37 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11232,7 +11379,7 @@
 		(fields_autoplaced yes)
 		(uuid "22dfc150-f27f-49d0-a7c1-4efc55fcb84a")
 		(property "Reference" "C22"
-			(at 217.17 208.2862 0)
+			(at 217.17 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11243,7 +11390,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 217.17 210.8262 0)
+			(at 217.17 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11548,7 +11695,7 @@
 		(fields_autoplaced yes)
 		(uuid "29448022-7762-4628-8bae-8e16f9aac995")
 		(property "Reference" "C27"
-			(at 267.97 208.2862 0)
+			(at 267.97 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11559,7 +11706,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 267.97 210.8262 0)
+			(at 267.97 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11826,7 +11973,7 @@
 		(fields_autoplaced yes)
 		(uuid "2d806078-7009-4a16-b00f-d61a78b4b539")
 		(property "Reference" "C25"
-			(at 247.65 208.2862 0)
+			(at 247.65 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11837,7 +11984,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 247.65 210.8262 0)
+			(at 247.65 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12702,7 +12849,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74LS00")
-		(at 317.5 81.28 0)
+		(at 111.76 116.84 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12713,7 +12860,7 @@
 		(fields_autoplaced yes)
 		(uuid "3b9d3563-36f1-4e8a-a99c-a7ab2b4601a4")
 		(property "Reference" "U114"
-			(at 317.4917 72.39 0)
+			(at 111.752 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12723,7 +12870,7 @@
 			)
 		)
 		(property "Value" "74LS00"
-			(at 317.4917 74.93 0)
+			(at 111.752 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12733,7 +12880,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SO-14_3.9x8.65mm_P1.27mm"
-			(at 317.5 81.28 0)
+			(at 111.76 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12744,7 +12891,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74ls00"
-			(at 317.5 81.28 0)
+			(at 111.76 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12755,7 +12902,7 @@
 			)
 		)
 		(property "Description" "quad 2-input NAND gate"
-			(at 317.5 81.28 0)
+			(at 111.76 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13017,7 +13164,7 @@
 		(fields_autoplaced yes)
 		(uuid "44528c53-56db-4857-b1e6-91f7f44252b1")
 		(property "Reference" "C20"
-			(at 196.85 208.2862 0)
+			(at 196.85 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13028,7 +13175,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 196.85 210.8262 0)
+			(at 196.85 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13099,7 +13246,7 @@
 		(fields_autoplaced yes)
 		(uuid "445f0363-7606-4241-b962-edfd95715c50")
 		(property "Reference" "C24"
-			(at 237.49 208.2862 0)
+			(at 237.49 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13110,7 +13257,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 237.49 210.8262 0)
+			(at 237.49 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13950,7 +14097,7 @@
 		(fields_autoplaced yes)
 		(uuid "576d0562-5e6f-4d06-835f-993f8fa6717f")
 		(property "Reference" "C18"
-			(at 176.53 208.2862 0)
+			(at 176.53 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13961,7 +14108,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 176.53 210.8262 0)
+			(at 176.53 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14187,7 +14334,7 @@
 		(fields_autoplaced yes)
 		(uuid "597ef766-b066-4455-88de-a6d3bf3b0603")
 		(property "Reference" "C26"
-			(at 257.81 208.2862 0)
+			(at 257.81 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14198,7 +14345,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 257.81 210.8262 0)
+			(at 257.81 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16289,7 +16436,7 @@
 		(fields_autoplaced yes)
 		(uuid "8c92bcf8-19eb-4d64-949d-b1abb041ab09")
 		(property "Reference" "C14"
-			(at 135.89 208.2862 0)
+			(at 135.89 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16300,7 +16447,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 135.89 210.8262 0)
+			(at 135.89 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16953,7 +17100,7 @@
 		(fields_autoplaced yes)
 		(uuid "979653dd-653b-463b-8b1a-e3792aa1898c")
 		(property "Reference" "C23"
-			(at 227.33 208.2862 0)
+			(at 227.33 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16964,7 +17111,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 227.33 210.8262 0)
+			(at 227.33 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17629,83 +17776,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 151.13 44.45 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b32eb3c6-afd2-491b-bd31-df3f8b875ad3")
-		(property "Reference" "#PWR0525"
-			(at 144.78 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 147.32 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 151.13 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 151.13 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f53b8095-bcba-4146-bc30-8c63ea5a74f4")
-		)
-		(instances
-			(project "DIY-Video"
-				(path "/6c4ef05c-ecf5-4bee-ae4e-d72f13738678/4023660c-3ec4-409a-be3a-58018e7d8eb1"
-					(reference "#PWR0525")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 224.79 57.15 0)
 		(unit 1)
@@ -17796,7 +17866,7 @@
 		(fields_autoplaced yes)
 		(uuid "b4d29a31-cb7a-45d3-9445-c59513d9f218")
 		(property "Reference" "C19"
-			(at 186.69 208.2862 0)
+			(at 186.69 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17807,7 +17877,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 186.69 210.8262 0)
+			(at 186.69 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18114,7 +18184,7 @@
 		(fields_autoplaced yes)
 		(uuid "bc8b4cd3-b48d-42e6-b30a-e78860d14a8a")
 		(property "Reference" "C15"
-			(at 146.05 208.2862 0)
+			(at 146.05 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18125,7 +18195,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 146.05 210.8262 0)
+			(at 146.05 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19376,7 +19446,7 @@
 		(fields_autoplaced yes)
 		(uuid "dbdb3931-e84e-414c-9182-6e39f2a0e015")
 		(property "Reference" "C16"
-			(at 156.21 208.2862 0)
+			(at 156.21 208.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19387,7 +19457,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 156.21 210.8262 0)
+			(at 156.21 210.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
